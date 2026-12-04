@@ -29,6 +29,14 @@
         "./skills/vendor/poteto/unslop",
         "./skills/vendor/poteto/in-your-own-words",
         "./skills/vendor/mattpocock/engineering/to-tickets",
-        "./skills/vendor/mattpocock/engineering/tdd"
+        "./skills/vendor/mattpocock/engineering/tdd",
+        "./skills/vendor/anthropic/skill-creator",
+        "./skills/vendor/anthropic/pdf",
+        "./skills/vendor/anthropic/docx",
+        "./skills/vendor/anthropic/frontend-design",
+        "./skills/vendor/anthropic/webapp-testing",
+        "./skills/vendor/openai/openai-docs",
+        "./skills/vendor/openai/gh-fix-ci",
+        "./skills/vendor/openai/security-best-practices"
     ]
 }

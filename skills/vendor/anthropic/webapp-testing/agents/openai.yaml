@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web App Testing"
+  short_description: "Drive and test local web apps with Playwright"
+  default_prompt: "Use $webapp-testing to exercise and debug this web app in a browser."

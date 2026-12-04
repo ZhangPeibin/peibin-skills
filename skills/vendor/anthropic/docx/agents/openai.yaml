@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Documents"
+  short_description: "Create, read, edit, and format Word .docx files"
+  default_prompt: "Use $docx to create, read, edit, or format a Word document."

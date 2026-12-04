@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Design"
+  short_description: "Give new UI a distinctive, intentional visual direction"
+  default_prompt: "Use $frontend-design to give this interface a distinctive visual direction."

@@ -76,7 +76,9 @@ $implement -> $to-commits -> $to-pr
 
 vendor 的 [pstack Skills](./skills/vendor/poteto/) `in-your-own-words`、`how`、`why`、`teach` 和 `unslop` 复制自 [cursor/plugins](https://github.com/cursor/plugins)。每个 Skill 的来源 revision 记录在 [`SOURCE.json`](./skills/vendor/poteto/SOURCE.json)，上游 MIT 许可证也保存在同一目录。
 
-Claude Code 插件当前启用了 vendor 工作流阶段 `grill-with-docs`、`to-spec`、`in-your-own-words`、`to-tickets` 和 `tdd`，vendor 的讲解与写作 Skills `how`、`why`、`teach`、`unslop`，以及 personal 的 `implement` 和 `code-review`。插件同时启用其他 personal 工作流 Skills，以及 `writing-great-skills`、`grilling` 和 `domain-modeling` 依赖。其他 vendor Skills 保留源码，但默认不加载。
+vendor 的 [Anthropic Skills](./skills/vendor/anthropic/) `skill-creator`、`pdf`、`docx`、`frontend-design`、`webapp-testing`，以及 [OpenAI Skills](./skills/vendor/openai/) `openai-docs`、`gh-fix-ci`、`security-best-practices` 复制自官方 [`anthropics/skills`](https://github.com/anthropics/skills) 和 [`openai/skills`](https://github.com/openai/skills)。每个集合都在本地 `SOURCE.json` 记录来源 revision，每个 Skill 内部都保留上游 Apache-2.0 许可证。
+
+Claude Code 插件当前启用了 vendor 工作流阶段 `grill-with-docs`、`to-spec`、`in-your-own-words`、`to-tickets` 和 `tdd`，vendor 的讲解与写作 Skills `how`、`why`、`teach`、`unslop`，以及 personal 的 `implement` 和 `code-review`。插件同时启用其他 personal 工作流 Skills、上面列出的官方 Anthropic 与 OpenAI vendor Skills，以及 `writing-great-skills`、`grilling` 和 `domain-modeling` 依赖。其他 vendor Skills 保留源码，但默认不加载。
 
 personal 和 vendor 中都存在名为 `handoff` 和 `code-review` 的 Skill。personal 版本是 canonical 版本，也是插件中唯一注册的版本；vendor 版本仅作为参考源码保留。
 

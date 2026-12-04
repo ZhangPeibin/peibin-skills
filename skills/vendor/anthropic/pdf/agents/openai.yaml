@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Toolkit"
+  short_description: "Read, edit, merge, split, and fill PDF files"
+  default_prompt: "Use $pdf to read, edit, merge, split, fill, or convert PDF files."
