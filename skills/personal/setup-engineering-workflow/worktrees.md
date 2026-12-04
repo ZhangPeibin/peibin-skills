@@ -13,5 +13,6 @@ The worktree directory is relative to the repository root. The root `.gitignore`
 - Prefer the ticket or feature slug for `<task-slug>`; otherwise derive short kebab-case from the task and state the path before creating it.
 - Create or reuse the task branch when setting up the worktree, following the repository's existing branch conventions. This policy does not define branch prefixes.
 - Before reusing an existing path, verify it with `git worktree list`. Reuse it only when it belongs to the same task; otherwise stop and ask the user. Never overwrite, remove, or silently rename it.
+- Git records each worktree's absolute path. After moving or renaming the repository, run `git worktree repair` or remove and recreate the worktrees before reusing them. Treat a `prunable` entry as stale, not as a valid task worktree.
 - Remove a finished worktree only when it is clean and its work is safely retained. Preserve dirty worktrees and tell the user.
 - Do not migrate or remove worktrees created under an older layout unless the user explicitly requests it.
