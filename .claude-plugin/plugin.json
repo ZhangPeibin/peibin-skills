@@ -23,6 +23,10 @@
         "./skills/vendor/mattpocock/engineering/domain-modeling",
         "./skills/vendor/mattpocock/engineering/grill-with-docs",
         "./skills/vendor/mattpocock/engineering/to-spec",
+        "./skills/vendor/poteto/how",
+        "./skills/vendor/poteto/why",
+        "./skills/vendor/poteto/teach",
+        "./skills/vendor/poteto/unslop",
         "./skills/vendor/poteto/in-your-own-words",
         "./skills/vendor/mattpocock/engineering/to-tickets",
         "./skills/vendor/mattpocock/engineering/tdd"

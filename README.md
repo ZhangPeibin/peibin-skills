@@ -75,9 +75,9 @@ Skills under [`archive/`](./archive/) are kept for reference but are no longer r
 
 The vendored [Matt Pocock skills](./skills/vendor/mattpocock/) are kept as a selective local fork. The source revision is recorded in [`SOURCE.json`](./skills/vendor/mattpocock/SOURCE.json), and the upstream MIT license is preserved alongside it.
 
-The vendored [pstack skill](./skills/vendor/poteto/) `in-your-own-words` is copied from [cursor/plugins](https://github.com/cursor/plugins). Its source revision is recorded in [`SOURCE.json`](./skills/vendor/poteto/SOURCE.json), and the upstream MIT license is preserved alongside it.
+The vendored [pstack skills](./skills/vendor/poteto/) `in-your-own-words`, `how`, `why`, `teach`, and `unslop` are copied from [cursor/plugins](https://github.com/cursor/plugins). Each skill's source revision is recorded in [`SOURCE.json`](./skills/vendor/poteto/SOURCE.json), and the upstream MIT license is preserved alongside it.
 
-The plugin currently enables the vendored workflow stages `grill-with-docs`, `to-spec`, `in-your-own-words`, `to-tickets`, and `tdd`, plus the maintained personal `implement` and `code-review` skills. It also enables the other personal workflow skills and the `writing-great-skills`, `grilling`, and `domain-modeling` dependencies. Other vendored skills remain available as source but are not loaded by default.
+The plugin currently enables the vendored workflow stages `grill-with-docs`, `to-spec`, `in-your-own-words`, `to-tickets`, and `tdd`, the vendored explanation and writing skills `how`, `why`, `teach`, and `unslop`, plus the maintained personal `implement` and `code-review` skills. It also enables the other personal workflow skills and the `writing-great-skills`, `grilling`, and `domain-modeling` dependencies. Other vendored skills remain available as source but are not loaded by default.
 
 Both personal and vendor collections contain skills named `handoff` and `code-review`. The personal versions are canonical and are the only copies registered in the plugin; the vendor versions are retained as reference source.
 
@@ -142,7 +142,7 @@ Do not install `handoff` or `code-review` through repository-root `--full-depth`
 Install the main workflow and its dependencies:
 
 ```bash
-npx skills add /path/to/peibin-skills --full-depth --skill setup-engineering-workflow requirements-analysis grill-with-docs to-spec in-your-own-words to-tickets why-this how-this implement tdd grilling domain-modeling
+npx skills add /path/to/peibin-skills --full-depth --skill setup-engineering-workflow requirements-analysis grill-with-docs to-spec in-your-own-words to-tickets why-this how-this how why teach unslop implement tdd grilling domain-modeling
 ```
 
 The installer may create or update `skills-lock.json` in the consuming project; this source repository does not maintain that lock file.

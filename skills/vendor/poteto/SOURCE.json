@@ -1,0 +1,52 @@
+{
+  "upstreamRepository": "https://github.com/cursor/plugins",
+  "license": "MIT",
+  "skills": [
+    {
+      "name": "in-your-own-words",
+      "upstreamPath": "pstack/skills/in-your-own-words",
+      "revision": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+      "copiedAt": "2026-11-22",
+      "localAdditions": [
+        "Added agents/openai.yaml so the vendored skill passes repository metadata validation."
+      ]
+    },
+    {
+      "name": "how",
+      "upstreamPath": "pstack/skills/how",
+      "revision": "ca782ed8b3c2c521cead8e1720d55c3a5dbf2347",
+      "copiedAt": "2026-11-24",
+      "localAdditions": [
+        "Replaced the Cursor-specific generalPurpose subagent with a portable read-only exploration subagent.",
+        "Added agents/openai.yaml so the vendored skill passes repository metadata validation."
+      ]
+    },
+    {
+      "name": "why",
+      "upstreamPath": "pstack/skills/why",
+      "revision": "ca782ed8b3c2c521cead8e1720d55c3a5dbf2347",
+      "copiedAt": "2026-11-24",
+      "localAdditions": [
+        "Added agents/openai.yaml so the vendored skill passes repository metadata validation."
+      ]
+    },
+    {
+      "name": "teach",
+      "upstreamPath": "pstack/skills/teach",
+      "revision": "ca782ed8b3c2c521cead8e1720d55c3a5dbf2347",
+      "copiedAt": "2026-11-24",
+      "localAdditions": [
+        "Added agents/openai.yaml so the vendored skill passes repository metadata validation."
+      ]
+    },
+    {
+      "name": "unslop",
+      "upstreamPath": "pstack/skills/unslop",
+      "revision": "ca782ed8b3c2c521cead8e1720d55c3a5dbf2347",
+      "copiedAt": "2026-11-24",
+      "localAdditions": [
+        "Added agents/openai.yaml so the vendored skill passes repository metadata validation."
+      ]
+    }
+  ]
+}

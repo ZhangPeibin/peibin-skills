@@ -74,9 +74,9 @@ $implement -> $to-commits -> $to-pr
 
 本仓库中的 [Matt Pocock Skills](./skills/vendor/mattpocock/) 是一个经过筛选的本地 fork。来源 revision 记录在 [`SOURCE.json`](./skills/vendor/mattpocock/SOURCE.json)，上游 MIT 许可证也保存在同一目录。
 
-vendor 的 [pstack Skill](./skills/vendor/poteto/) `in-your-own-words` 复制自 [cursor/plugins](https://github.com/cursor/plugins)。来源 revision 记录在 [`SOURCE.json`](./skills/vendor/poteto/SOURCE.json)，上游 MIT 许可证也保存在同一目录。
+vendor 的 [pstack Skills](./skills/vendor/poteto/) `in-your-own-words`、`how`、`why`、`teach` 和 `unslop` 复制自 [cursor/plugins](https://github.com/cursor/plugins)。每个 Skill 的来源 revision 记录在 [`SOURCE.json`](./skills/vendor/poteto/SOURCE.json)，上游 MIT 许可证也保存在同一目录。
 
-Claude Code 插件当前启用了 vendor 工作流阶段 `grill-with-docs`、`to-spec`、`in-your-own-words`、`to-tickets` 和 `tdd`，以及 personal 的 `implement` 和 `code-review`。插件同时启用其他 personal 工作流 Skills，以及 `writing-great-skills`、`grilling` 和 `domain-modeling` 依赖。其他 vendor Skills 保留源码，但默认不加载。
+Claude Code 插件当前启用了 vendor 工作流阶段 `grill-with-docs`、`to-spec`、`in-your-own-words`、`to-tickets` 和 `tdd`，vendor 的讲解与写作 Skills `how`、`why`、`teach`、`unslop`，以及 personal 的 `implement` 和 `code-review`。插件同时启用其他 personal 工作流 Skills，以及 `writing-great-skills`、`grilling` 和 `domain-modeling` 依赖。其他 vendor Skills 保留源码，但默认不加载。
 
 personal 和 vendor 中都存在名为 `handoff` 和 `code-review` 的 Skill。personal 版本是 canonical 版本，也是插件中唯一注册的版本；vendor 版本仅作为参考源码保留。
 
@@ -141,7 +141,7 @@ npx skills add /path/to/peibin-skills/skills/personal/code-review --agent codex 
 安装主要工程工作流及其依赖：
 
 ```bash
-npx skills add /path/to/peibin-skills --full-depth --skill setup-engineering-workflow requirements-analysis grill-with-docs to-spec in-your-own-words to-tickets why-this how-this implement tdd grilling domain-modeling
+npx skills add /path/to/peibin-skills --full-depth --skill setup-engineering-workflow requirements-analysis grill-with-docs to-spec in-your-own-words to-tickets why-this how-this how why teach unslop implement tdd grilling domain-modeling
 ```
 
 installer 可能在消费项目中创建或更新 `skills-lock.json`；本源码仓库不维护该锁文件。
