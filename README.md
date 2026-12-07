@@ -27,13 +27,29 @@ Other options:
 
 ## Workflow
 
-Requirements → spec → tickets → implementation → commits → pull request.
+Pick the smallest flow that fits the change.
+
+**Small change** (1-3 files, under a day)
 
 ```text
-$requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $implement → $to-commits → $to-pr
+$tdd → $code-review → $to-commits → $to-pr
 ```
 
-[![Skill workflow](./docs/diagrams/skill-workflow.png)](./docs/diagrams/skill-workflow.excalidraw)
+Skip spec and tickets.
+
+**Normal feature** (multiple files, needs splitting)
+
+```text
+$to-spec → $in-your-own-words → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+```
+
+**Ambiguous or cross-module requirement**
+
+```text
+$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+```
+
+Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a glossary. Use `$handoff` when the work spans sessions.
 
 ## Skills
 

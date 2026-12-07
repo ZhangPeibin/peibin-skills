@@ -27,13 +27,29 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 
 ## 工作流
 
-需求 → spec → ticket → 实现 → 提交 → Pull Request。
+按改动大小选最小的一条流程。
+
+**小改动**（1-3 个文件，半天内）
 
 ```text
-$requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $implement → $to-commits → $to-pr
+$tdd → $code-review → $to-commits → $to-pr
 ```
 
-[![Skill 工作流](./docs/diagrams/skill-workflow.png)](./docs/diagrams/skill-workflow.excalidraw)
+跳过 spec 和 tickets。
+
+**普通功能**（多文件，需要拆分）
+
+```text
+$to-spec → $in-your-own-words → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+```
+
+**模糊或跨模块的需求**
+
+```text
+$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+```
+
+需要 ADR 和术语表时，把 `$grilling` 换成 `$grill-with-docs`；跨多次会话时用 `$handoff`。
 
 ## Skills
 
