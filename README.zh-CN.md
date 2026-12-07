@@ -52,9 +52,9 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 
 **移动端**
 
-- [init-flutter-app](./skills/personal/flutter/init-flutter-app/) — 从 `flutter-template` 初始化 Flutter 应用。
-- [add-flutter-feature](./skills/personal/flutter/add-flutter-feature/) — 给 `flutter-template` 项目增加分层 Feature。
-- [android-app-monitor](./skills/personal/android-app-monitor/) — 通过 ADB 采集 Android 内存、CPU、帧统计和日志。
+- [init-flutter-app](./skills/personal/mobile/init-flutter-app/) — 从 `flutter-template` 初始化 Flutter 应用。
+- [add-flutter-feature](./skills/personal/mobile/add-flutter-feature/) — 给 `flutter-template` 项目增加分层 Feature。
+- [android-app-monitor](./skills/personal/mobile/android-app-monitor/) — 通过 ADB 采集 Android 内存、CPU、帧统计和日志。
 
 ## Vendor Skills
 

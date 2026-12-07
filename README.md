@@ -52,9 +52,9 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 
 **Mobile**
 
-- [init-flutter-app](./skills/personal/flutter/init-flutter-app/) — Scaffold a Flutter app from `flutter-template`.
-- [add-flutter-feature](./skills/personal/flutter/add-flutter-feature/) — Add a layered feature to a `flutter-template` app.
-- [android-app-monitor](./skills/personal/android-app-monitor/) — Collect Android memory, CPU, frames, and logs through ADB.
+- [init-flutter-app](./skills/personal/mobile/init-flutter-app/) — Scaffold a Flutter app from `flutter-template`.
+- [add-flutter-feature](./skills/personal/mobile/add-flutter-feature/) — Add a layered feature to a `flutter-template` app.
+- [android-app-monitor](./skills/personal/mobile/android-app-monitor/) — Collect Android memory, CPU, frames, and logs through ADB.
 
 ## Vendored skills
 
