@@ -3,19 +3,19 @@
   "date": "2026-08-24",
   "platform": "Darwin arm64",
   "skills_cli_version": "1.5.23",
-  "source_path": "skills/handoff",
+  "source_path": "skills/engineering/handoff",
   "root_discovery": {
     "command": "npx skills add /path/to/peibin-skills --full-depth --list",
     "found_skill_count": 30,
     "handoff_entries": 1,
     "duplicate_source_paths": [],
-    "observation": "Installing by path is unambiguous because skills/handoff is the only handoff source; found_skill_count is from the historical run."
+    "observation": "Installing by path is unambiguous because skills/engineering/handoff is the only handoff source; found_skill_count is from the historical run."
   },
-  "install_command": "npx skills add /path/to/peibin-skills/skills/handoff --agent codex --copy -y",
+  "install_command": "npx skills add /path/to/peibin-skills/skills/engineering/handoff --agent codex --copy -y",
   "installed_list": {
     "name": "handoff",
     "scope": "project",
-    "source": "skills/handoff",
+    "source": "skills/engineering/handoff",
     "source_type": "local",
     "agents": [
       "Codex",

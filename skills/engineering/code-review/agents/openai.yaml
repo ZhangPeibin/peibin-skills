@@ -1,0 +1,4 @@
+interface:
+  display_name: "Code Review"
+  short_description: "Review changes for security, performance, correctness"
+  default_prompt: "Use $code-review to review this change for security, performance, and correctness."

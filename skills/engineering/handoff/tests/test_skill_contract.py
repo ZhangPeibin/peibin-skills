@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).parents[1]
-REPO_ROOT = SKILL_ROOT.parents[1]
+REPO_ROOT = SKILL_ROOT.parents[2]
 SKILL_PATH = SKILL_ROOT / "SKILL.md"
 OPENAI_PATH = SKILL_ROOT / "agents" / "openai.yaml"
 PAYLOADS_PATH = SKILL_ROOT / "references" / "payloads.md"
@@ -26,7 +26,7 @@ RUNTIME_SKILL_FILES = (
     SKILL_ROOT / "scripts" / "publish_handoff.py",
     VALIDATOR_PATH,
 )
-CANONICAL_HANDOFF_PATH = "skills/handoff"
+CANONICAL_HANDOFF_PATH = "skills/engineering/handoff"
 EXPECTED_FORWARD_CASE_IDS = {
     "artifact_only",
     "completed_task",
