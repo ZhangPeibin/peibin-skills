@@ -1,7 +1,13 @@
-.PHONY: check install-dev
+.PHONY: check audit lint
+
+UV ?= uv
+UV_RUN := $(UV) run --isolated --no-project --no-config --no-env-file
 
 check:
-	python3 -I scripts/check.py
+	$(UV_RUN) --with PyYAML==6.0.2 -- python3 -I scripts/check.py
 
-install-dev:
-	python3 -m pip install -r requirements-dev.txt
+audit:
+	python3 -I scripts/audit_agent_text.py --strict
+
+lint:
+	$(UV_RUN) --with ruff -- ruff check scripts

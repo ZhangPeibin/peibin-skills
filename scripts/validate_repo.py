@@ -14,7 +14,7 @@ try:
     import yaml
 except ImportError as exc:
     raise SystemExit(
-        "PyYAML is required; run `python3 -m pip install -r requirements-dev.txt`"
+        "PyYAML is required; run `make check`"
     ) from exc
 
 
@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_PATH = ROOT / ".claude-plugin" / "plugin.json"
 FRONTMATTER_RE = re.compile(r"\A---\s*\n(.*?)\n---(?:\s*\n|\Z)", re.DOTALL)
 MARKDOWN_LINK_RE = re.compile(r"\]\(([^)]+)\)")
+DESCRIPTION_LIMIT = 1024
 
 
 class ValidationErrors:
@@ -83,6 +84,12 @@ def _validate_skill(skill_root: Path, errors: ValidationErrors) -> None:
         and bool(frontmatter["description"].strip()),
         f"{_relative(skill_path)}: description must be non-empty",
     )
+    description = frontmatter.get("description")
+    if isinstance(description, str):
+        errors.require(
+            len(description) <= DESCRIPTION_LIMIT,
+            f"{_relative(skill_path)}: description must be <= {DESCRIPTION_LIMIT} characters",
+        )
     if not agent_path.is_file():
         errors.add(f"{_relative(skill_root)}: missing agents/openai.yaml")
         return
@@ -154,14 +161,81 @@ def _validate_links(path: Path, errors: ValidationErrors) -> None:
             errors.add(f"{_relative(path)}: missing local link target {target!r}")
 
 
-def _duplicate_registered_skill_names(
-    plugin_names: dict[str, list[str]],
-) -> dict[str, list[str]]:
-    return {
-        name: paths
-        for name, paths in sorted(plugin_names.items())
-        if len(paths) > 1
-    }
+def _validate_unique_skill_names(errors: ValidationErrors) -> None:
+    names: dict[str, list[str]] = {}
+    for skill_path in sorted((ROOT / "skills").glob("**/SKILL.md")):
+        try:
+            frontmatter = _frontmatter(skill_path)
+        except (OSError, UnicodeError, TypeError, ValueError, yaml.YAMLError):
+            continue
+        name = frontmatter.get("name")
+        if isinstance(name, str):
+            names.setdefault(name, []).append(_relative(skill_path.parent))
+    for name, paths in sorted(names.items()):
+        if len(paths) > 1:
+            errors.add(
+                f"skills: skill name {name!r} is defined more than once: "
+                + ", ".join(paths)
+            )
+
+
+def _validate_vendored_sources(errors: ValidationErrors) -> None:
+    vendor_root = ROOT / "skills" / "vendor"
+    if not vendor_root.is_dir():
+        return
+    for owner in sorted(path for path in vendor_root.iterdir() if path.is_dir()):
+        source_path = owner / "SOURCE.json"
+        if not source_path.is_file():
+            errors.add(f"{_relative(owner)}: missing SOURCE.json")
+            continue
+        try:
+            source = json.loads(source_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            errors.add(f"{_relative(source_path)}: {exc}")
+            continue
+        if not isinstance(source, dict):
+            errors.add(f"{_relative(source_path)}: must be a JSON object")
+            continue
+        errors.require(
+            isinstance(source.get("upstreamRepository"), str)
+            and bool(source["upstreamRepository"].strip()),
+            f"{_relative(source_path)}: upstreamRepository must be non-empty",
+        )
+        errors.require(
+            isinstance(source.get("license"), str)
+            and bool(source["license"].strip()),
+            f"{_relative(source_path)}: license must be non-empty",
+        )
+        revisions = [source.get("revision")]
+        entries = source.get("skills")
+        if isinstance(entries, list):
+            revisions.extend(
+                entry.get("revision")
+                for entry in entries
+                if isinstance(entry, dict)
+            )
+        errors.require(
+            any(isinstance(revision, str) and bool(revision.strip()) for revision in revisions),
+            f"{_relative(source_path)}: must record an upstream revision",
+        )
+        errors.require(
+            any(path.is_file() for path in owner.rglob("LICENSE*")),
+            f"{_relative(owner)}: missing upstream license file",
+        )
+
+
+def _validate_agent_references(errors: ValidationErrors) -> None:
+    agents_path = ROOT / "AGENTS.md"
+    if not agents_path.is_file():
+        return
+    text = agents_path.read_text(encoding="utf-8")
+    for token in re.findall(r"`([^`]+)`", text):
+        if "<" in token or ">" in token or "/" not in token:
+            continue
+        if not (ROOT / token).exists():
+            errors.add(
+                f"{_relative(agents_path)}: referenced path is missing: {token!r}"
+            )
 
 
 def main() -> int:
@@ -186,7 +260,6 @@ def main() -> int:
     )
 
     plugin_roots: list[Path] = []
-    plugin_names: dict[str, list[str]] = {}
     for raw_path in raw_paths:
         skill_root = (ROOT / raw_path).resolve()
         if not skill_root.is_dir():
@@ -196,21 +269,10 @@ def main() -> int:
             continue
         plugin_roots.append(skill_root)
         _validate_skill(skill_root, errors)
-        try:
-            registered_name = _frontmatter(skill_root / "SKILL.md").get("name")
-        except (OSError, UnicodeError, TypeError, ValueError, yaml.YAMLError):
-            continue
-        if isinstance(registered_name, str):
-            plugin_names.setdefault(registered_name, []).append(raw_path)
 
-    for registered_name, registered_paths in _duplicate_registered_skill_names(
-        plugin_names
-    ).items():
-        errors.add(
-            ".claude-plugin/plugin.json: skill name "
-            f"{registered_name!r} is registered more than once: "
-            + ", ".join(registered_paths),
-        )
+    _validate_unique_skill_names(errors)
+    _validate_vendored_sources(errors)
+    _validate_agent_references(errors)
 
     personal_roots = sorted(
         path.parent for path in (ROOT / "skills" / "personal").glob("**/SKILL.md")
@@ -224,6 +286,12 @@ def main() -> int:
     markdown_paths = {ROOT / "README.md", ROOT / "README.zh-CN.md"}
     for skill_root in personal_roots:
         markdown_paths.add(skill_root / "SKILL.md")
+        scripts = list((skill_root / "scripts").glob("**/*.py"))
+        if scripts:
+            errors.require(
+                any((skill_root / "tests").glob("**/test_*.py")),
+                f"{_relative(skill_root)}: skill with scripts must have tests",
+            )
         references = skill_root / "references"
         if references.is_dir():
             markdown_paths.update(references.glob("**/*.md"))

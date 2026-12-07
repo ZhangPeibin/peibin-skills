@@ -13,13 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> int:
     validate = subprocess.run(
         [sys.executable, "-I", str(ROOT / "scripts" / "validate_repo.py")],
+        check=False,
     )
     if validate.returncode != 0:
         return validate.returncode
 
     test_dirs = sorted((ROOT / "skills" / "personal").glob("**/tests"))
+    script_tests = ROOT / "scripts" / "tests"
+    if script_tests.is_dir():
+        test_dirs.append(script_tests)
     if not test_dirs:
-        print("ERROR: no personal skill test suites found", file=sys.stderr)
+        print("ERROR: no test suites found", file=sys.stderr)
         return 1
 
     for test_dir in test_dirs:
@@ -36,6 +40,7 @@ def main() -> int:
                 "-t",
                 str(test_dir),
             ],
+            check=False,
         )
         if result.returncode != 0:
             return result.returncode

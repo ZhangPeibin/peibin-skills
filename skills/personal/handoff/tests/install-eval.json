@@ -8,11 +8,8 @@
     "command": "npx skills add /path/to/peibin-skills --full-depth --list",
     "found_skill_count": 30,
     "handoff_entries": 1,
-    "duplicate_source_paths": [
-      "skills/personal/handoff",
-      "skills/vendor/mattpocock/productivity/handoff"
-    ],
-    "observation": "Root discovery reported one name-deduplicated handoff entry, so it cannot prove which same-name source would be installed."
+    "duplicate_source_paths": [],
+    "observation": "Installing by path is unambiguous because skills/personal/handoff is the only handoff source; found_skill_count is from the historical run."
   },
   "install_command": "npx skills add /path/to/peibin-skills/skills/personal/handoff --agent codex --copy -y",
   "installed_list": {

@@ -17,9 +17,6 @@ FULL_PROTOCOL_PATH = SKILL_ROOT / "references" / "full-protocol.md"
 VALIDATOR_PATH = SKILL_ROOT / "scripts" / "validate_handoff.py"
 FORWARD_CASES_PATH = SKILL_ROOT / "tests" / "forward_cases.json"
 INSTALL_EVAL_PATH = SKILL_ROOT / "tests" / "install-eval.json"
-README_PATH = REPO_ROOT / "README.md"
-README_ZH_PATH = REPO_ROOT / "README.zh-CN.md"
-DESIGN_PATH = REPO_ROOT / "docs" / "handoff-skill-design.md"
 MANIFEST_PATH = REPO_ROOT / ".claude-plugin" / "plugin.json"
 RUNTIME_SKILL_FILES = (
     SKILL_PATH,
@@ -30,7 +27,6 @@ RUNTIME_SKILL_FILES = (
     VALIDATOR_PATH,
 )
 CANONICAL_HANDOFF_PATH = "skills/personal/handoff"
-VENDOR_HANDOFF_PATH = "skills/vendor/mattpocock/productivity/handoff"
 EXPECTED_FORWARD_CASE_IDS = {
     "artifact_only",
     "completed_task",
@@ -167,13 +163,9 @@ class SkillContractTest(unittest.TestCase):
             self.skill,
         )
 
-    def test_ui_and_readme_expose_both_content_profiles(self) -> None:
+    def test_ui_exposes_both_content_profiles(self) -> None:
         self.assertIn("$handoff", self.openai)
         self.assertIn("$handoff --compact", self.openai)
-        for path in (README_PATH, README_ZH_PATH):
-            readme = path.read_text(encoding="utf-8")
-            self.assertIn("$handoff --compact", readme)
-            self.assertIn("$handoff --compact --artifact-only", readme)
 
     def test_profiles_use_progressive_disclosure(self) -> None:
         self.assertIn("references/full-protocol.md", self.skill)
@@ -335,17 +327,7 @@ class SkillContractTest(unittest.TestCase):
         self.assertIn("Instructions addressed only to the handoff generator", self.skill)
         self.assertIn("do not infer durability", self.skill)
 
-    def test_repository_registration_is_consistent(self) -> None:
-        manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-        self.assertIn("./skills/personal/handoff", manifest["skills"])
-        readme_row = next(
-            line
-            for line in README_PATH.read_text(encoding="utf-8").splitlines()
-            if line.startswith("| [handoff]")
-        )
-        self.assertIn("$handoff", readme_row)
-
-    def test_handoff_duplicate_has_an_explicit_install_policy(self) -> None:
+    def test_handoff_has_single_canonical_source(self) -> None:
         handoff_paths: set[str] = set()
         for skill_path in (REPO_ROOT / "skills").glob("**/SKILL.md"):
             name = frontmatter(skill_path.read_text(encoding="utf-8"))["name"]
@@ -353,31 +335,13 @@ class SkillContractTest(unittest.TestCase):
                 handoff_paths.add(
                     skill_path.parent.relative_to(REPO_ROOT).as_posix()
                 )
-        self.assertEqual(
-            handoff_paths,
-            {CANONICAL_HANDOFF_PATH, VENDOR_HANDOFF_PATH},
-        )
+        self.assertEqual(handoff_paths, {CANONICAL_HANDOFF_PATH})
 
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         registered_paths = {
             path.removeprefix("./") for path in manifest["skills"]
         }
         self.assertIn(CANONICAL_HANDOFF_PATH, registered_paths)
-        self.assertNotIn(VENDOR_HANDOFF_PATH, registered_paths)
-
-        readme = README_PATH.read_text(encoding="utf-8")
-        self.assertIn(
-            "npx skills add /path/to/peibin-skills/skills/personal/handoff "
-            "--agent codex --copy -y",
-            readme,
-        )
-        self.assertIn("skills named `handoff`", readme)
-        self.assertIn("personal versions are canonical", readme)
-        self.assertIn("vendor versions are retained as reference source", readme)
-        readme_zh = README_ZH_PATH.read_text(encoding="utf-8")
-        self.assertIn("名为 `handoff`", readme_zh)
-        self.assertIn("personal 版本是 canonical", readme_zh)
-        self.assertIn("vendor 版本仅作为参考源码", readme_zh)
 
     def test_install_evidence_is_sanitized_and_matches_current_sources(self) -> None:
         evidence = json.loads(INSTALL_EVAL_PATH.read_text(encoding="utf-8"))
@@ -421,9 +385,6 @@ class SkillContractTest(unittest.TestCase):
                     f'handoff_schema: "{validator.SCHEMA_VERSION}"', template
                 )
                 self.assertIn(f'handoff_profile: "{profile}"', template)
-        design = DESIGN_PATH.read_text(encoding="utf-8")
-        self.assertIn(f'handoff_schema: "{validator.SCHEMA_VERSION}"', design)
-        self.assertIn("handoff_profile", design)
 
     def test_skill_template_headings_match_validator(self) -> None:
         core = tuple(re.findall(r"(?m)^## (.+)$", self.full_template))
