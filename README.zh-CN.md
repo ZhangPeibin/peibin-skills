@@ -6,13 +6,24 @@
 
 ## 安装
 
+用 skills CLI 安装整个 pack：
+
 ```bash
-git clone git@github.com:ZhangPeibin/peibin-skills.git
+npx skills add ZhangPeibin/peibin-skills
 ```
 
+只装部分 Skill 或指定 agent：
+
+```bash
+npx skills add ZhangPeibin/peibin-skills --list
+npx skills add ZhangPeibin/peibin-skills --skill code-review --skill handoff -a opencode -y
+npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
+```
+
+其他方式：
+
 - **Claude Code**：通过 [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) 把仓库作为插件加载。
-- **Codex / Cursor**：把需要的 Skill 软链接到 `~/.agents/skills` 或 `~/.cursor/skills`。
-- **单个 Skill**：`npx skills add ./skills/<group>/<skill> --agent codex --copy -y`。
+- **Clone**：`git clone git@github.com:ZhangPeibin/peibin-skills.git`，再把需要的 Skill 软链接到 `~/.agents/skills` 或 `~/.cursor/skills`。
 
 ## 工作流
 

@@ -6,13 +6,24 @@ A curated collection of reusable AI coding-agent skills and engineering workflow
 
 ## Install
 
+Install the whole pack with the skills CLI:
+
 ```bash
-git clone git@github.com:ZhangPeibin/peibin-skills.git
+npx skills add ZhangPeibin/peibin-skills
 ```
 
+Pick specific skills or agents:
+
+```bash
+npx skills add ZhangPeibin/peibin-skills --list
+npx skills add ZhangPeibin/peibin-skills --skill code-review --skill handoff -a opencode -y
+npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
+```
+
+Other options:
+
 - **Claude Code**: load the repo as a plugin via [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json).
-- **Codex / Cursor**: symlink the skills you need into `~/.agents/skills` or `~/.cursor/skills`.
-- **One skill**: `npx skills add ./skills/<group>/<skill> --agent codex --copy -y`.
+- **Clone**: `git clone git@github.com:ZhangPeibin/peibin-skills.git`, then symlink the skills you need into `~/.agents/skills` or `~/.cursor/skills`.
 
 ## Workflow
 
