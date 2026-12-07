@@ -29,7 +29,9 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 **工作流**
 
 - [requirements-analysis](./skills/personal/requirements-analysis/) — 逐项澄清需求，并持久保存讨论过程。
+- [to-spec](./skills/personal/to-spec/) — 把当前对话整理成 spec 并发布到 issue tracker。
 - [in-your-own-words](./skills/personal/in-your-own-words/) — 复述目标与问题，方便你确认 spec。
+- [to-tickets](./skills/personal/to-tickets/) — 把 spec 拆成带阻塞边的 tracer-bullet tickets。
 - [implement](./skills/personal/implement/) — 在配置好的 worktree 中实现 spec 或 ticket。
 - [to-commits](./skills/personal/to-commits/) — 把未提交改动拆成聚焦的 Conventional Commits。
 - [to-pr](./skills/personal/to-pr/) — 根据已提交改动创建 Pull Request。
@@ -43,6 +45,8 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 **配置与审查**
 
 - [setup-engineering-workflow](./skills/personal/setup-engineering-workflow/) — 根据仓库真实命令配置工作流和 AGENTS.md。
+- [domain-modeling](./skills/personal/domain-modeling/) — 构建并打磨项目的领域模型。
+- [grill-with-docs](./skills/personal/grill-with-docs/) — 访谈式打磨设计，同时写 ADR 和术语表。
 - [code-review](./skills/personal/code-review/) — 审查指定改动，报告有证据的回归。
 - [handoff](./skills/personal/handoff/) — 生成版本化交接物，让另一个会话接着做。
 
@@ -54,7 +58,7 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 
 ## Vendor Skills
 
-- [mattpocock/skills](./skills/vendor/mattpocock/) — `grill-with-docs`、`to-spec`、`to-tickets`、`tdd`、`domain-modeling`、`writing-great-skills`、`grilling`。
+- [mattpocock/skills](./skills/vendor/mattpocock/) — `tdd`、`writing-great-skills`、`grilling`。
 - [pstack skills](./skills/vendor/poteto/) — `how`、`why`、`teach`、`unslop`。
 - [Anthropic skills](./skills/vendor/anthropic/) — `skill-creator`、`pdf`、`docx`、`frontend-design`、`webapp-testing`。
 - [OpenAI skills](./skills/vendor/openai/) — `openai-docs`、`gh-fix-ci`、`security-best-practices`。

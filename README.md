@@ -29,7 +29,9 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 **Workflow**
 
 - [requirements-analysis](./skills/personal/requirements-analysis/) — Clarify a feature one decision at a time and preserve the discussion.
+- [to-spec](./skills/personal/to-spec/) — Turn the current conversation into a spec and publish it to the issue tracker.
 - [in-your-own-words](./skills/personal/in-your-own-words/) — Restate the goal and problem so you can confirm the spec.
+- [to-tickets](./skills/personal/to-tickets/) — Break a spec into tracer-bullet tickets with blocking edges.
 - [implement](./skills/personal/implement/) — Build a spec or ticket in its configured worktree.
 - [to-commits](./skills/personal/to-commits/) — Split uncommitted work into focused Conventional Commits.
 - [to-pr](./skills/personal/to-pr/) — Open a pull request from committed changes.
@@ -43,6 +45,8 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 **Setup and review**
 
 - [setup-engineering-workflow](./skills/personal/setup-engineering-workflow/) — Configure workflows and AGENTS.md from the repo's real commands.
+- [domain-modeling](./skills/personal/domain-modeling/) — Build and sharpen the project's domain model.
+- [grill-with-docs](./skills/personal/grill-with-docs/) — Interview a design and write its ADRs and glossary as you go.
 - [code-review](./skills/personal/code-review/) — Review a scoped change for evidence-backed regressions.
 - [handoff](./skills/personal/handoff/) — Write a versioned handoff so another session can resume.
 
@@ -54,7 +58,7 @@ $requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $
 
 ## Vendored skills
 
-- [mattpocock/skills](./skills/vendor/mattpocock/) — `grill-with-docs`, `to-spec`, `to-tickets`, `tdd`, `domain-modeling`, `writing-great-skills`, `grilling`.
+- [mattpocock/skills](./skills/vendor/mattpocock/) — `tdd`, `writing-great-skills`, `grilling`.
 - [pstack skills](./skills/vendor/poteto/) — `how`, `why`, `teach`, `unslop`.
 - [Anthropic skills](./skills/vendor/anthropic/) — `skill-creator`, `pdf`, `docx`, `frontend-design`, `webapp-testing`.
 - [OpenAI skills](./skills/vendor/openai/) — `openai-docs`, `gh-fix-ci`, `security-best-practices`.
