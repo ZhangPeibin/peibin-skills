@@ -1,0 +1,6 @@
+interface:
+  display_name: "Why It Works This Way"
+  short_description: "Trace design rationale and tradeoffs from the record"
+  default_prompt: "Use $why to trace the design rationale and tradeoffs from the record."
+policy:
+  allow_implicit_invocation: false

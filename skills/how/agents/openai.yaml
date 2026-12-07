@@ -1,0 +1,6 @@
+interface:
+  display_name: "How It Works"
+  short_description: "Explain how a subsystem works and where code belongs"
+  default_prompt: "Use $how to explain how this subsystem works and where the code belongs."
+policy:
+  allow_implicit_invocation: false

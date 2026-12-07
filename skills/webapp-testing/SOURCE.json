@@ -1,0 +1,11 @@
+{
+  "name": "webapp-testing",
+  "source": "https://github.com/anthropics/skills/tree/6e83444ffacecd38b93d1be8381967de84a427f6/skills/webapp-testing",
+  "revision": "6e83444ffacecd38b93d1be8381967de84a427f6",
+  "copiedAt": "2026-12-04",
+  "license": "Apache-2.0",
+  "localAdditions": [
+    "Moved to the flat skills/ layout.",
+    "Kept the upstream license and source URL."
+  ]
+}

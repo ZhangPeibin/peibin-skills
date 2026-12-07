@@ -60,9 +60,7 @@ def _kind(path: Path, enabled: bool, is_skill: bool) -> str:
     rel = _relative(path)
     if is_skill:
         return "always+invoked" if enabled else "invoked (disabled)"
-    if rel.startswith("skills/vendor/"):
-        return "vendor reference"
-    if rel.startswith(("docs/", "skills/personal/")):
+    if rel.startswith(("docs/", "skills/")):
         return "on-demand"
     return "governance"
 

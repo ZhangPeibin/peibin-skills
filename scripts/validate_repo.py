@@ -67,7 +67,6 @@ def _relative(path: Path) -> str:
 def _validate_skill(skill_root: Path, errors: ValidationErrors) -> None:
     skill_path = skill_root / "SKILL.md"
     agent_path = skill_root / "agents" / "openai.yaml"
-    is_personal = skill_root.is_relative_to(ROOT / "skills" / "personal")
     try:
         frontmatter = _frontmatter(skill_path)
     except (OSError, UnicodeError, TypeError, ValueError, yaml.YAMLError) as exc:
@@ -103,9 +102,7 @@ def _validate_skill(skill_root: Path, errors: ValidationErrors) -> None:
     if not isinstance(interface, dict):
         errors.add(f"{_relative(agent_path)}: interface must be an object")
         return
-    required_fields = ["display_name", "short_description"]
-    if is_personal:
-        required_fields.append("default_prompt")
+    required_fields = ["display_name", "short_description", "default_prompt"]
     for field in required_fields:
         errors.require(
             isinstance(interface.get(field), str) and bool(interface[field].strip()),
@@ -138,7 +135,7 @@ def _local_target(raw_target: str) -> str | None:
         target = target[1 : target.index(">")]
     elif " " in target:
         target = target.split(" ", 1)[0]
-    if not target or target.startswith("#"):
+    if not target or target.startswith(("#", "/")):
         return None
     parsed = urlparse(target)
     if parsed.scheme or parsed.netloc:
@@ -179,15 +176,9 @@ def _validate_unique_skill_names(errors: ValidationErrors) -> None:
             )
 
 
-def _validate_vendored_sources(errors: ValidationErrors) -> None:
-    vendor_root = ROOT / "skills" / "vendor"
-    if not vendor_root.is_dir():
-        return
-    for owner in sorted(path for path in vendor_root.iterdir() if path.is_dir()):
-        source_path = owner / "SOURCE.json"
-        if not source_path.is_file():
-            errors.add(f"{_relative(owner)}: missing SOURCE.json")
-            continue
+def _validate_imported_sources(errors: ValidationErrors) -> None:
+    for source_path in sorted((ROOT / "skills").glob("**/SOURCE.json")):
+        skill_root = source_path.parent
         try:
             source = json.loads(source_path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError, json.JSONDecodeError) as exc:
@@ -197,30 +188,22 @@ def _validate_vendored_sources(errors: ValidationErrors) -> None:
             errors.add(f"{_relative(source_path)}: must be a JSON object")
             continue
         errors.require(
-            isinstance(source.get("upstreamRepository"), str)
-            and bool(source["upstreamRepository"].strip()),
-            f"{_relative(source_path)}: upstreamRepository must be non-empty",
+            isinstance(source.get("source"), str) and bool(source["source"].strip()),
+            f"{_relative(source_path)}: source must be non-empty",
+        )
+        errors.require(
+            isinstance(source.get("revision"), str)
+            and bool(source["revision"].strip()),
+            f"{_relative(source_path)}: revision must be non-empty",
         )
         errors.require(
             isinstance(source.get("license"), str)
             and bool(source["license"].strip()),
             f"{_relative(source_path)}: license must be non-empty",
         )
-        revisions = [source.get("revision")]
-        entries = source.get("skills")
-        if isinstance(entries, list):
-            revisions.extend(
-                entry.get("revision")
-                for entry in entries
-                if isinstance(entry, dict)
-            )
         errors.require(
-            any(isinstance(revision, str) and bool(revision.strip()) for revision in revisions),
-            f"{_relative(source_path)}: must record an upstream revision",
-        )
-        errors.require(
-            any(path.is_file() for path in owner.rglob("LICENSE*")),
-            f"{_relative(owner)}: missing upstream license file",
+            any(path.is_file() for path in skill_root.glob("LICENSE*")),
+            f"{_relative(skill_root)}: missing license file",
         )
 
 
@@ -271,23 +254,23 @@ def main() -> int:
         _validate_skill(skill_root, errors)
 
     _validate_unique_skill_names(errors)
-    _validate_vendored_sources(errors)
+    _validate_imported_sources(errors)
     _validate_agent_references(errors)
 
-    personal_roots = sorted(
-        path.parent for path in (ROOT / "skills" / "personal").glob("**/SKILL.md")
+    skill_roots = sorted(
+        path.parent for path in (ROOT / "skills").glob("**/SKILL.md")
     )
-    missing_personal = set(personal_roots) - set(plugin_roots)
-    for skill_root in sorted(missing_personal):
+    missing_registered = set(skill_roots) - set(plugin_roots)
+    for skill_root in sorted(missing_registered):
         errors.add(
-            f"{_relative(skill_root)}: personal skill is not registered in plugin"
+            f"{_relative(skill_root)}: skill is not registered in plugin"
         )
 
     markdown_paths = {ROOT / "README.md", ROOT / "README.zh-CN.md"}
-    for skill_root in personal_roots:
+    for skill_root in skill_roots:
         markdown_paths.add(skill_root / "SKILL.md")
         scripts = list((skill_root / "scripts").glob("**/*.py"))
-        if scripts:
+        if scripts and not (skill_root / "SOURCE.json").is_file():
             errors.require(
                 any((skill_root / "tests").glob("**/test_*.py")),
                 f"{_relative(skill_root)}: skill with scripts must have tests",
@@ -331,7 +314,7 @@ def main() -> int:
     errors.exit_if_any()
     print(
         f"Validated {len(plugin_roots)} plugin skills, "
-        f"{len(personal_roots)} personal skills, and {len(markdown_paths)} Markdown files."
+        f"{len(skill_roots)} skills, and {len(markdown_paths)} Markdown files."
     )
     return 0
 

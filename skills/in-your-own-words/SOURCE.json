@@ -1,0 +1,12 @@
+{
+  "name": "in-your-own-words",
+  "source": "https://github.com/cursor/plugins/tree/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/skills/in-your-own-words",
+  "revision": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
+  "copiedAt": "2026-11-22",
+  "license": "MIT",
+  "localAdditions": [
+    "Moved to the flat skills/ layout.",
+    "Added interface.default_prompt for personal-skill metadata validation.",
+    "Copied the upstream MIT license beside the skill."
+  ]
+}

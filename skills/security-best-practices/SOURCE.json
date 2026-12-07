@@ -1,0 +1,11 @@
+{
+  "name": "security-best-practices",
+  "source": "https://github.com/openai/skills/tree/49f948faa9258a0c61caceaf225e179651397431/skills/.curated/security-best-practices",
+  "revision": "49f948faa9258a0c61caceaf225e179651397431",
+  "copiedAt": "2026-12-04",
+  "license": "Apache-2.0",
+  "localAdditions": [
+    "Moved to the flat skills/ layout.",
+    "Kept the upstream license and source URL."
+  ]
+}

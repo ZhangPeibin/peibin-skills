@@ -18,7 +18,7 @@ def main() -> int:
     if validate.returncode != 0:
         return validate.returncode
 
-    test_dirs = sorted((ROOT / "skills" / "personal").glob("**/tests"))
+    test_dirs = sorted((ROOT / "skills").glob("**/tests"))
     script_tests = ROOT / "scripts" / "tests"
     if script_tests.is_dir():
         test_dirs.append(script_tests)
