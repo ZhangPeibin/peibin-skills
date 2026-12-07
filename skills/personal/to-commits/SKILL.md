@@ -1,98 +1,36 @@
 ---
 name: to-commits
-description: Turn the user's uncommitted changes into one or more well-scoped Conventional Commits, grouped by logical concern.
+description: Turn uncommitted changes into small, logically grouped Conventional Commits with a safe git workflow.
 disable-model-invocation: true
 ---
 
 # To-Commits
 
-Turn the current uncommitted changes into **one or more small**, **well-scoped**
-Conventional Commits. Each commit contains exactly one logical change; do not
-split a single logical change merely to create multiple commits.
+Turn the current uncommitted changes into one or more small Conventional Commits. Each commit is one logical change; do not split one change just to make more commits.
 
-When writing commit messages, follow [CONVENTIONAL-COMMIT-STYLE.md](CONVENTIONAL-COMMIT-STYLE.md).
+## Inspect and protect
 
-## Process
-1. **Inspect the full state.** Run `git status --porcelain=v1`, `git diff --cached`, and `git diff` to inspect staged and unstaged changes separately. Read every untracked text file before grouping it. Report untracked binary or large files separately and ask whether to include them. If there are no changes, report that there is nothing to commit and stop. If you cannot run Git, ask the user to paste the outputs and the untracked-file contents.
-2. **Protect existing staging.** Treat existing staged content as user-owned. Never unstage, reset, or restage it. If the existing index already contains more than one planned group, or a file has both staged and unstaged changes that must be separated, stop and ask the user how to proceed. A staged group may be committed only when it exactly matches one confirmed plan group.
-3. **Group the changes.** Apply the **Grouping Rules** below. A file normally belongs to exactly one group. If unrelated changes in one file would require separate commits, stop and ask rather than staging the whole file or changing the existing index.
-4. **Sort the groups.** Sort by dependencies; commit code that is depended upon by other code first.
-    1. Core/Shared (types, utils, config)
-    2. Business Logic
-    3. API/Routing Layer
-    4. Testing
-    5. Chore/Docs
-5. **Write a commit message per group.** Use Conventional Commit style:
+- Run `git status --porcelain=v1`, `git diff --cached`, and `git diff`. Read untracked text files before grouping. Report untracked binary, large, or suspected-secret files and ask before including them.
+- Existing staged content is user-owned: never unstage, reset, or restage it.
+- If the index already holds more than one planned group, or a file has both staged and unstaged changes that must be separated, stop and ask. Commit a pre-staged group only when it exactly matches one planned group.
 
-```
-<type>[optional scope]: <description>
+## Group and confirm
 
-[optional body]
+- One logical change per commit; split unrelated areas. Sort dependencies: core/shared, business logic, API, tests, chore/docs.
+- Never split one logical change across commits. When a change makes one file start calling another, commit both files together. Keep tests with the change they cover or in one dedicated test commit.
+- Keep docs and chores in their own commit; do not attach README or docs to a code commit.
+- Use the same scope for files in the same package, and choose a scope that matches the module path or concern.
+- Use Conventional Commits: `<type>[scope]: <description>`, imperative, about 72 characters. Add a body or `BREAKING CHANGE:` only when needed.
+- Show the plan: groups, files, staged state, messages, skipped secrets and binaries. Ask "Proceed?" and wait for explicit confirmation.
 
-[optional footer(s)]
-```
-6. **Present the plan.** State each group, its files, its staged/unstaged state, and its commit message. Call out skipped suspected secrets and untracked binary or large files. Ask: "Does this plan look right? Proceed with committing?" Wait for explicit confirmation before continuing.
+## Execute
 
-7. **Execute the plan.** After the user confirms, commit each group in order:
-   1. For a confirmed group that exactly matches pre-existing staged content, leave the index unchanged. Otherwise, stage only the planned files with `git add -- <files in this group>`.
-   2. Commit. For a single-line message use `git commit -m "<message>"`.
-      For a multi-line message use a HEREDOC:
-      ```
-      git commit -m "$(cat <<'EOF'
-      <type>[optional scope]: <description>
-
-      <body>
-      EOF
-      )"
-      ```
-   Repeat until all groups are committed.
-
-8. **Offer to push (optional).** Only after commits succeed, ask:
-   "Push these commits to <remote>/<current-branch>? (y/n)"
-   - Push only the current branch to its own remote tracking branch.
-   - Never force-push. Never push to a different branch than the one
-     checked out without explicit, specific confirmation.
-   - If the user declines, stop here — the commits stay local.
-
-9. **Offer to integrate (optional).** If the user wants these changes on
-   a shared branch (e.g. dev / pre / staging), ask which target, then
-   PREFER opening a pull request:
-   `gh pr create --base <target> --head <current-branch>`
-   - Only if the user explicitly insists on a local merge, show the exact
-     commands first and confirm again before running:
-     `git switch <target> && git merge --no-ff <current-branch>`
-   - Warn clearly before pushing to any protected branch
-     (main/master/dev/pre/prod).
-   - Never delete branches or force-push as part of this.
-
-
-## Grouping Rules
-1. Group changes into the same commit only when they are causally related or part of the same functional change.
-
-**Good** — auth change triggered notification update, same commit:
-```
-feat(auth): add token expiry and notify user on session end
-
-- internal/auth/token.go
-- internal/notification/session.go
-```
-
-**Bad** — auth and payment have no connection, split them:
-```
-# commit 1
-feat(auth): add token expiry
-- internal/auth/token.go
-
-# commit 2
-feat(payment): add refund flow
-- internal/payment/refund.go
-```
+- After confirmation, stage only the planned files for each group with `git add -- <files>` and commit. Use a HEREDOC for multi-line messages.
+- Do not modify working-tree files. Index changes for `git add` and `git commit` are allowed.
 
 ## Boundaries
-1. Create local commits only after the user explicitly confirms the final plan. Do not ask again for each individual commit after that confirmation. Anything that touches a **remote** or a **shared branch** (push, merge, PR) requires separate, explicit confirmation naming the exact branch and target.
-2. NEVER force-push (`push -f` / `--force-with-lease`), `reset --hard`, `rebase`, or `commit --amend` unless the user explicitly requests it.
-3. NEVER push directly to a protected branch (main/master/dev/pre/prod)
-  without a clear warning and confirmation; prefer a PR.
-4. Do not commit suspected secrets, whether identified by file name or content (`.env`, `credentials.*`, keys, tokens). Warn and skip unless the user explicitly insists.
-5. Pass multi-line commit messages via a HEREDOC, not chained `-m`.
-6. Do not create, modify, or delete working-tree files. Git metadata changes required by `git add` and `git commit` are permitted.
+
+- Never force-push, `reset --hard`, rebase, or amend unless the user explicitly asks.
+- Push, merge, or open a PR only with separate confirmation naming the branch. Never push to a protected branch without a warning and confirmation; prefer a PR.
+- Do not commit suspected secrets. Stop on an empty diff.
+- If the repository already runs commitlint or a secret scan, rely on it; do not add tooling unasked.

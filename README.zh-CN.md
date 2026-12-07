@@ -16,10 +16,10 @@ git clone git@github.com:ZhangPeibin/peibin-skills.git
 
 ## 工作流
 
-需求 → spec → ticket → 实现 → 提交 → Pull Request，每一步都可做必要性检查。
+需求 → spec → ticket → 实现 → 提交 → Pull Request。
 
 ```text
-$requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to-tickets → $how-this → $implement → $to-commits → $to-pr
+$requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $implement → $to-commits → $to-pr
 ```
 
 [![Skill 工作流](./docs/diagrams/skill-workflow.png)](./docs/diagrams/skill-workflow.excalidraw)
@@ -29,8 +29,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 **工作流**
 
 - [requirements-analysis](./skills/personal/requirements-analysis/) — 逐项澄清需求，并持久保存讨论过程。
-- [why-this](./skills/personal/why-this/) — 判断一个讨论、spec 或 ticket 是否值得存在。
-- [how-this](./skills/personal/how-this/) — 编码前审视 ticket 的实现方案、可复用代码和架构。
+- [in-your-own-words](./skills/personal/in-your-own-words/) — 复述目标与问题，方便你确认 spec。
 - [implement](./skills/personal/implement/) — 在配置好的 worktree 中实现 spec 或 ticket。
 - [to-commits](./skills/personal/to-commits/) — 把未提交改动拆成聚焦的 Conventional Commits。
 - [to-pr](./skills/personal/to-pr/) — 根据已提交改动创建 Pull Request。
@@ -38,6 +37,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 **文档**
 
 - [to-feature-doc](./skills/personal/to-feature-doc/) — 根据真实源码为现有功能写工程文档。
+- [call-chain](./skills/personal/call-chain/) — 从入口到效果追踪调用链，每跳标 `file:line`。
 - [to-mermaid](./skills/personal/to-mermaid/) — 生成能在 Markdown 中稳定渲染的 Mermaid 图。
 
 **配置与审查**
@@ -55,7 +55,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 ## Vendor Skills
 
 - [mattpocock/skills](./skills/vendor/mattpocock/) — `grill-with-docs`、`to-spec`、`to-tickets`、`tdd`、`domain-modeling`、`writing-great-skills`、`grilling`。
-- [pstack skills](./skills/vendor/poteto/) — `in-your-own-words`、`how`、`why`、`teach`、`unslop`。
+- [pstack skills](./skills/vendor/poteto/) — `how`、`why`、`teach`、`unslop`。
 - [Anthropic skills](./skills/vendor/anthropic/) — `skill-creator`、`pdf`、`docx`、`frontend-design`、`webapp-testing`。
 - [OpenAI skills](./skills/vendor/openai/) — `openai-docs`、`gh-fix-ci`、`security-best-practices`。
 

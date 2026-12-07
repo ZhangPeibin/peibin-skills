@@ -1,0 +1,6 @@
+interface:
+  display_name: "Call Chain"
+  short_description: "Trace a feature's call chain with file and line"
+  default_prompt: "Use $call-chain to trace this feature from entry to effect, with file:line at every hop."
+policy:
+  allow_implicit_invocation: false

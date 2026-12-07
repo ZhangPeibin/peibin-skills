@@ -16,10 +16,10 @@ git clone git@github.com:ZhangPeibin/peibin-skills.git
 
 ## Workflow
 
-Requirements → spec → tickets → implementation → commits → pull request, with a necessity check at each step.
+Requirements → spec → tickets → implementation → commits → pull request.
 
 ```text
-$requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to-tickets → $how-this → $implement → $to-commits → $to-pr
+$requirements-analysis → $to-spec → $in-your-own-words → $to-tickets → $implement → $to-commits → $to-pr
 ```
 
 [![Skill workflow](./docs/diagrams/skill-workflow.png)](./docs/diagrams/skill-workflow.excalidraw)
@@ -29,8 +29,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 **Workflow**
 
 - [requirements-analysis](./skills/personal/requirements-analysis/) — Clarify a feature one decision at a time and preserve the discussion.
-- [why-this](./skills/personal/why-this/) — Decide whether a discussion, spec, or ticket should exist at all.
-- [how-this](./skills/personal/how-this/) — Review a ticket's approach, reuse opportunities, and architecture before coding.
+- [in-your-own-words](./skills/personal/in-your-own-words/) — Restate the goal and problem so you can confirm the spec.
 - [implement](./skills/personal/implement/) — Build a spec or ticket in its configured worktree.
 - [to-commits](./skills/personal/to-commits/) — Split uncommitted work into focused Conventional Commits.
 - [to-pr](./skills/personal/to-pr/) — Open a pull request from committed changes.
@@ -38,6 +37,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 **Documents**
 
 - [to-feature-doc](./skills/personal/to-feature-doc/) — Write an engineering guide for an existing feature from its source.
+- [call-chain](./skills/personal/call-chain/) — Trace a feature's call chain from entry to effect, with `file:line` at every hop.
 - [to-mermaid](./skills/personal/to-mermaid/) — Write Mermaid diagrams that render reliably in Markdown.
 
 **Setup and review**
@@ -55,7 +55,7 @@ $requirements-analysis → $why-this → $to-spec → $in-your-own-words → $to
 ## Vendored skills
 
 - [mattpocock/skills](./skills/vendor/mattpocock/) — `grill-with-docs`, `to-spec`, `to-tickets`, `tdd`, `domain-modeling`, `writing-great-skills`, `grilling`.
-- [pstack skills](./skills/vendor/poteto/) — `in-your-own-words`, `how`, `why`, `teach`, `unslop`.
+- [pstack skills](./skills/vendor/poteto/) — `how`, `why`, `teach`, `unslop`.
 - [Anthropic skills](./skills/vendor/anthropic/) — `skill-creator`, `pdf`, `docx`, `frontend-design`, `webapp-testing`.
 - [OpenAI skills](./skills/vendor/openai/) — `openai-docs`, `gh-fix-ci`, `security-best-practices`.
 

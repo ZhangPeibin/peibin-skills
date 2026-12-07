@@ -25,5 +25,11 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Lint scripts
+        run: make lint
+
+      - name: Audit agent text
+        run: make audit
+
       - name: Run repository checks
-        run: uv run --isolated --no-project --no-config --no-env-file --with PyYAML==6.0.2 -- python3 -I scripts/check.py
+        run: make check

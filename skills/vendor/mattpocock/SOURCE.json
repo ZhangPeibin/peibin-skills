@@ -7,6 +7,7 @@
   "localAdditions": [
     "Retargeted retained engineering skills from the upstream setup skill to the personal setup-engineering-workflow fork.",
     "Moved the modified implement skill to skills/personal/implement.",
-    "Removed the duplicate vendored code-review and handoff skills; the personal skills are the single canonical source."
+    "Removed the duplicate vendored code-review and handoff skills; the personal skills are the single canonical source.",
+    "Dropped dormant engineering skills that had no dependents (ask-matt, codebase-design, diagnosing-bugs, improve-codebase-architecture, resolving-merge-conflicts) and the stale collection READMEs."
   ]
 }
