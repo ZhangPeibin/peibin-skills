@@ -29,6 +29,42 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 
 按改动大小选最小的一条流程。
 
+```mermaid
+flowchart TB
+  Q{"改动有多大？"}
+
+  subgraph S["小改动 · 1–3 个文件，半天内"]
+    direction LR
+    S1("$tdd") --> S2("$code-review") --> S3("$to-commits") --> S4("$to-pr")
+  end
+
+  subgraph N["普通功能 · 多文件"]
+    direction LR
+    N1("$to-spec") --> N2("$to-tickets") --> N3("$implement") --> N4("$code-review") --> N5("$to-pr")
+  end
+
+  subgraph X["模糊或跨模块"]
+    direction LR
+    X1("$requirements-analysis") --> X2("$grilling") --> X3("$to-spec") --> X4("$to-tickets") --> X5("$implement") --> X6("$code-review") --> X7("$to-pr")
+  end
+
+  Q -->|"1–3 个文件，半天内"| S1
+  Q -->|"多文件"| N1
+  Q -->|"模糊或跨模块"| X1
+
+  classDef plan fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+  classDef build fill:#dcfce7,stroke:#22c55e,color:#14532d
+  classDef review fill:#fef3c7,stroke:#f59e0b,color:#78350f
+  classDef ship fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
+  classDef ask fill:#f8fafc,stroke:#334155,color:#0f172a
+
+  class Q ask
+  class X1,X2,X3,X4,N1,N2 plan
+  class S1,N3,X5 build
+  class S2,N4,X6 review
+  class S3,S4,N5,X7 ship
+```
+
 **小改动**（1-3 个文件，半天内）
 
 ```text
