@@ -60,7 +60,7 @@ Offer **multi-context** — a root `CONTEXT-MAP.md` pointing to per-context `CON
 
 **Section C — Feature docs.** Skip this section entirely if `requirements-analysis` isn't installed.
 
-Feature docs hold the analysis that happens before `/to-spec` publishes a formal PRD. If exploration found an established convention, recommend it. Otherwise ask exactly one question:
+Feature docs hold the analysis that happens before `$to-spec` publishes a formal PRD. If exploration found an established convention, recommend it. Otherwise ask exactly one question:
 
 > Do you want to keep the default feature-doc layout? (recommended: **yes**)
 

@@ -40,13 +40,13 @@ $tdd → $code-review → $to-commits → $to-pr
 **普通功能**（多文件，需要拆分）
 
 ```text
-$to-spec → $in-your-own-words → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+$to-spec → $to-tickets → $implement → $code-review → $to-pr
 ```
 
 **模糊或跨模块的需求**
 
 ```text
-$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-pr
 ```
 
 需要 ADR 和术语表时，把 `$grilling` 换成 `$grill-with-docs`；跨多次会话时用 `$handoff`。
@@ -57,7 +57,7 @@ $requirements-analysis → $grilling → $to-spec → $to-tickets → $implement
 
 - [requirements-analysis](./skills/engineering/requirements-analysis/) — 逐项澄清需求，并持久保存讨论过程。
 - [to-spec](./skills/engineering/to-spec/) — 把当前对话整理成 spec 并发布到 issue tracker。
-- [in-your-own-words](./skills/engineering/in-your-own-words/) — 复述目标与问题，方便你确认 spec。
+- [in-your-own-words](./skills/engineering/in-your-own-words/) — 用自己的话复述目标与问题。
 - [to-tickets](./skills/engineering/to-tickets/) — 把 spec 拆成带阻塞边的 tracer-bullet tickets。
 - [implement](./skills/engineering/implement/) — 在配置好的 worktree 中实现 spec 或 ticket。
 - [to-commits](./skills/engineering/to-commits/) — 把未提交改动拆成聚焦的 Conventional Commits。

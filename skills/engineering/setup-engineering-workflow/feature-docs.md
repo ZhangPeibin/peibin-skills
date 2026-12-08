@@ -14,6 +14,6 @@ Formal PRDs and implementation tickets live in the issue tracker described by `d
 - Preserve prior decisions and session history when resuming an existing discussion.
 - Store a structured analysis and decision record, not a verbatim conversation transcript.
 - Set the discussion status to `ready-for-prd` only after the user explicitly confirms the handoff.
-- Do not create `prd.md` in the feature workspace. `/to-spec` publishes the formal PRD to the configured issue tracker.
+- Do not create `prd.md` in the feature workspace. `$to-spec` publishes the formal PRD to the configured issue tracker.
 
 Edit the path template above if this repo adopts a different feature-document layout.

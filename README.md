@@ -40,13 +40,13 @@ Skip spec and tickets.
 **Normal feature** (multiple files, needs splitting)
 
 ```text
-$to-spec → $in-your-own-words → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+$to-spec → $to-tickets → $implement → $code-review → $to-pr
 ```
 
 **Ambiguous or cross-module requirement**
 
 ```text
-$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-commits → $to-pr
+$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-pr
 ```
 
 Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a glossary. Use `$handoff` when the work spans sessions.
@@ -57,7 +57,7 @@ Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a g
 
 - [requirements-analysis](./skills/engineering/requirements-analysis/) — Clarify a feature one decision at a time and preserve the discussion.
 - [to-spec](./skills/engineering/to-spec/) — Turn the current conversation into a spec and publish it to the issue tracker.
-- [in-your-own-words](./skills/engineering/in-your-own-words/) — Restate the goal and problem so you can confirm the spec.
+- [in-your-own-words](./skills/engineering/in-your-own-words/) — Restate the goal and problem in plain words.
 - [to-tickets](./skills/engineering/to-tickets/) — Break a spec into tracer-bullet tickets with blocking edges.
 - [implement](./skills/engineering/implement/) — Build a spec or ticket in its configured worktree.
 - [to-commits](./skills/engineering/to-commits/) — Split uncommitted work into focused Conventional Commits.

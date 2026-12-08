@@ -123,6 +123,5 @@ On confirmation:
 1. Set `Status` to `ready-for-prd`.
 2. Add the confirmation to the session log.
 3. Tell the user to invoke `$to-spec` in the current conversation. If they will do so in another session, tell them to pass the `discussion.md` path.
-4. Tell the user to run `$in-your-own-words` after `$to-spec` publishes, and to confirm the restatement describes their intent before invoking `$to-tickets`.
 
-`to-spec` remains responsible for producing and publishing the formal PRD. `in-your-own-words` owns the user's confirmation that the spec matches their intent. `to-tickets` remains responsible for breaking that PRD into implementation tickets.
+`to-spec` remains responsible for producing and publishing the formal PRD. `to-tickets` remains responsible for breaking that PRD into implementation tickets.
