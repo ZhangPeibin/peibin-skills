@@ -1,0 +1,4 @@
+interface:
+  display_name: "Excalidraw Diagram"
+  short_description: "Draw engineering diagrams as editable Excalidraw files"
+  default_prompt: "Use $excalidraw-diagram to turn this system description into an editable Excalidraw diagram."

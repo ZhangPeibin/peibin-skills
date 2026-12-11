@@ -112,6 +112,7 @@ $requirements-analysis → $grilling → $to-spec → $to-tickets → $implement
 - [to-feature-doc](./skills/tools/to-feature-doc/) — 根据真实源码为现有功能写工程文档。
 - [call-chain](./skills/tools/call-chain/) — 从入口到效果追踪调用链，每跳标 `file:line`。
 - [to-mermaid](./skills/tools/to-mermaid/) — 生成能在 Markdown 中稳定渲染的 Mermaid 图。
+- [excalidraw-diagram](./skills/tools/excalidraw-diagram/) — 把架构、流程、状态机画成可编辑的 Excalidraw 文件。
 - [docx](./skills/tools/docx/) — 创建、读取、编辑 Word 文档。
 - [pdf](./skills/tools/pdf/) — 读取、编辑、合并、拆分、填写 PDF。
 - [webapp-testing](./skills/tools/webapp-testing/) — 用 Playwright 驱动和测试本地 Web 应用。

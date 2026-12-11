@@ -112,6 +112,7 @@ Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a g
 - [to-feature-doc](./skills/tools/to-feature-doc/) — Write an engineering guide for an existing feature from its source.
 - [call-chain](./skills/tools/call-chain/) — Trace a feature's call chain from entry to effect, with `file:line` at every hop.
 - [to-mermaid](./skills/tools/to-mermaid/) — Write Mermaid diagrams that render reliably in Markdown.
+- [excalidraw-diagram](./skills/tools/excalidraw-diagram/) — Draw architecture, workflow, and state diagrams as editable Excalidraw files.
 - [docx](./skills/tools/docx/) — Create, read, and edit Word documents.
 - [pdf](./skills/tools/pdf/) — Read, edit, merge, split, and fill PDFs.
 - [webapp-testing](./skills/tools/webapp-testing/) — Drive and test local web apps with Playwright.

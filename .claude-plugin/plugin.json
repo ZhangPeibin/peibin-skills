@@ -19,6 +19,7 @@
         "./skills/tools/to-feature-doc",
         "./skills/tools/call-chain",
         "./skills/tools/to-mermaid",
+        "./skills/tools/excalidraw-diagram",
         "./skills/tools/docx",
         "./skills/tools/pdf",
         "./skills/tools/webapp-testing",
