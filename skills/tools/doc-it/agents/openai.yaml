@@ -1,0 +1,6 @@
+interface:
+  display_name: "Doc It"
+  short_description: "Save discussion decisions in project Markdown"
+  default_prompt: "Use $doc-it to capture our discussion in the relevant Markdown page and flag open questions."
+policy:
+  allow_implicit_invocation: true

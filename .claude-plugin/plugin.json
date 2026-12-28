@@ -16,6 +16,7 @@
         "./skills/engineering/handoff",
         "./skills/engineering/gh-fix-ci",
         "./skills/engineering/security-best-practices",
+        "./skills/tools/doc-it",
         "./skills/tools/to-feature-doc",
         "./skills/tools/call-chain",
         "./skills/tools/to-mermaid",
