@@ -9,7 +9,7 @@ Scaffold the per-repo configuration that the engineering skills assume:
 
 - **Issue tracker** — where issues live (GitHub by default; local markdown is also supported out of the box)
 - **Domain docs** — where `CONTEXT.md` and ADRs live, and the consumer rules for reading them
-- **Feature docs** — where pre-PRD requirements discussions live when `requirements-analysis` is installed
+- **Feature docs** — where pre-PRD requirements discussions live when the repo uses pre-PRD discussion files
 - **Worktrees** — whether implementation tasks use isolated Git worktrees and where they live
 - **Repository engineering** — actual development commands, module boundaries, and project-specific constraints
 
@@ -29,7 +29,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/feature/` and other product-document directories — is there already a convention for pre-PRD feature discussions?
 - `git worktree list`, `.worktrees/`, `worktrees/`, and `.gitignore` — is a worktree convention already in use?
 - `.scratch/` — sign that a local-markdown issue tracker convention is already in use
-- Is the `requirements-analysis` skill installed? This decides whether Section C runs at all.
+- Does the repository use pre-PRD discussion files? This decides whether Section C runs at all.
 - Monorepo signals — a `pnpm-workspace.yaml`, a `workspaces` field in `package.json`, or a populated `packages/*` with its own `src/`. Present only in a genuinely large multi-package repo; their absence means single-context, which is almost every repo.
 - Engineering facts — inspect manifests, toolchain configuration, CI, task runners, and relevant architecture docs. Follow actual entry points and imports far enough to identify module ownership and special constraints. Read applicable nested instructions before proposing changes to their scope.
 
@@ -39,11 +39,11 @@ Record the actual languages, package/workspace layout, supported platforms, and 
 
 Summarise what's present and what's missing. Then take the sections in order — one section, one answer, then the next.
 
-Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip a section when exploration already settled it (Section B when there's no monorepo, Section C when `requirements-analysis` isn't installed).
+Lead each section with the recommended answer so the user can accept it in a word. Give a one-line explainer only when the choice genuinely branches; skip a section when exploration already settled it (Section B when there's no monorepo, Section C when the repo does not use pre-PRD discussion files).
 
 **Section A — Issue tracker.**
 
-> Explainer: The "issue tracker" is where issues live for this repo. Skills like `to-tickets`, `to-spec`, and `qa` read from and write to it — they need to know whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
+> Explainer: The "issue tracker" is where issues live for this repo. Specify whether to call `gh issue create`, write a markdown file under `.scratch/`, or follow some other workflow you describe. Pick the place you actually track work for this repo.
 
 Default posture: these skills were designed for GitHub. If a `git remote` points at GitHub, propose that. If a `git remote` points at GitLab (`gitlab.com` or a self-hosted host), propose GitLab. Otherwise (or if the user prefers), offer:
 
@@ -58,9 +58,9 @@ Record the choice in `docs/agents/issue-tracker.md`.
 
 Offer **multi-context** — a root `CONTEXT-MAP.md` pointing to per-context `CONTEXT.md` files — only when exploration found monorepo signals. Then confirm which layout they want.
 
-**Section C — Feature docs.** Skip this section entirely if `requirements-analysis` isn't installed.
+**Section C — Feature docs.** Skip this section entirely if the repo does not use pre-PRD discussion files.
 
-Feature docs hold the analysis that happens before `$to-spec` publishes a formal PRD. If exploration found an established convention, recommend it. Otherwise ask exactly one question:
+Feature docs hold the analysis that happens before a formal PRD is published. If exploration found an established convention, recommend it. Otherwise ask exactly one question:
 
 > Do you want to keep the default feature-doc layout? (recommended: **yes**)
 
@@ -96,7 +96,7 @@ Show the user a draft of:
 
 - The `## Agent skills` block to add to whichever of `CLAUDE.md` / `AGENTS.md` is being edited (see step 4 for selection rules)
 - The project engineering additions or updates in that same file, including any unresolved facts
-- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/feature-docs.md` (only when `requirements-analysis` is installed), and `docs/agents/worktrees.md` (only when worktrees are enabled)
+- The contents of `docs/agents/issue-tracker.md`, `docs/agents/domain.md`, `docs/agents/feature-docs.md` (only when the repo uses pre-PRD discussion files), and `docs/agents/worktrees.md` (only when worktrees are enabled)
 - The `/.worktrees/` addition to `.gitignore` when worktrees are enabled and it is not already ignored
 
 Let them edit before writing.
@@ -137,7 +137,7 @@ The block:
 Implementation tasks use isolated worktrees under `.worktrees/<task-slug>`. See `docs/agents/worktrees.md`.
 ```
 
-Include the `### Feature docs` sub-block, and write `docs/agents/feature-docs.md`, only when `requirements-analysis` is installed and Section C ran. When it isn't, both are omitted.
+Include the `### Feature docs` sub-block, and write `docs/agents/feature-docs.md`, only when the repo uses pre-PRD discussion files and Section C ran. Otherwise omit both.
 
 Include the `### Worktrees` sub-block, write `docs/agents/worktrees.md`, and ensure `.gitignore` contains `/.worktrees/` only when worktrees are enabled. Do not change or relocate existing worktrees.
 
@@ -147,7 +147,7 @@ Then write the docs files using the seed templates in this skill folder as a sta
 - [issue-tracker-gitlab.md](./issue-tracker-gitlab.md) — GitLab issue tracker
 - [issue-tracker-local.md](./issue-tracker-local.md) — local-markdown issue tracker
 - [domain.md](./domain.md) — domain doc consumer rules + layout
-- [feature-docs.md](./feature-docs.md) — pre-PRD discussion layout (only if `requirements-analysis` is installed)
+- [feature-docs.md](./feature-docs.md) — pre-PRD discussion layout (only if the repo uses pre-PRD discussion files)
 - [worktrees.md](./worktrees.md) — worktree layout and consumer rules (only when worktrees are enabled)
 
 For "other" issue trackers, write `docs/agents/issue-tracker.md` from scratch using the user's description.

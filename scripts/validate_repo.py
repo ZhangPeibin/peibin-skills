@@ -283,18 +283,15 @@ def main() -> int:
         if path.is_file():
             _validate_links(path, errors)
 
-    registered = {root.name for root in plugin_roots}
+    registered = {root.relative_to(ROOT / "skills").as_posix() for root in plugin_roots}
     for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
         if not readme.is_file():
             continue
-        diagrams = re.findall(r"```mermaid\s+(.*?)```", readme.read_text(encoding="utf-8"), re.DOTALL)
-        commands = set(re.findall(r"\$([a-z0-9-]+)", "\n".join(diagrams)))
-        errors.require(
-            "to-tickets" in commands,
-            f"{readme.name}: workflow must include $to-tickets",
-        )
-        for name in sorted(commands - registered):
-            errors.add(f"{readme.name}: workflow references unregistered skill ${name}")
+        catalog = set(re.findall(
+            r"\(\./skills/([^/]+/[^/]+)/\)", readme.read_text(encoding="utf-8")
+        ))
+        for path in sorted(catalog ^ registered):
+            errors.add(f"{readme.name}: catalog and plugin disagree on {path}")
 
     errors.exit_if_any()
     print(

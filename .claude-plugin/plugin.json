@@ -1,16 +1,11 @@
 {
     "name": "peibin-skills",
     "skills": [
-        "./skills/engineering/requirements-analysis",
-        "./skills/engineering/to-spec",
-        "./skills/engineering/to-tickets",
-        "./skills/engineering/implement",
         "./skills/engineering/to-commits",
         "./skills/engineering/to-pr",
         "./skills/engineering/setup-engineering-workflow",
         "./skills/engineering/grilling",
         "./skills/engineering/tdd",
-        "./skills/engineering/code-review",
         "./skills/engineering/handoff",
         "./skills/engineering/gh-fix-ci",
         "./skills/tools/to-feature-doc",

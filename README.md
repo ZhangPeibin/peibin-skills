@@ -16,7 +16,7 @@ Pick specific skills or agents:
 
 ```bash
 npx skills add ZhangPeibin/peibin-skills --list
-npx skills add ZhangPeibin/peibin-skills --skill code-review --skill handoff -a opencode -y
+npx skills add ZhangPeibin/peibin-skills --skill tdd --skill handoff -a opencode -y
 npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 ```
 
@@ -25,64 +25,25 @@ Other options:
 - **Claude Code**: load the repo as a plugin via [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json).
 - **Clone**: `git clone git@github.com:ZhangPeibin/peibin-skills.git`, then symlink the skills you need into `~/.agents/skills` or `~/.cursor/skills`.
 
-## Workflow
+## Migrating to SEK
 
-Pick the smallest flow that fits the change.
+This pack provides standalone skills. See [SEK](https://github.com/ZhangPeibin/sek) for the full engineering workflow.
 
-```mermaid
-flowchart TB
-  Q{"How big is the change?"}
-
-  subgraph S["Small change · 1–3 files, under a day"]
-    direction LR
-    S1("$tdd") --> S2("$code-review") --> S3("$to-commits") --> S4("$to-pr")
-  end
-
-  subgraph N["Normal feature · multiple files"]
-    direction LR
-    N1("$to-spec") --> N2("$to-tickets") --> N3("$implement") --> N4("$to-pr")
-  end
-
-  subgraph X["Ambiguous or cross-module"]
-    direction LR
-    X1("$requirements-analysis") --> X2("$to-spec") --> X3("$to-tickets") --> X4("$implement") --> X5("$to-pr")
-  end
-
-  Q -->|"1–3 files, under a day"| S1
-  Q -->|"multiple files"| N1
-  Q -->|"ambiguous or cross-module"| X1
-
-  classDef plan fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-  classDef build fill:#dcfce7,stroke:#22c55e,color:#14532d
-  classDef review fill:#fef3c7,stroke:#f59e0b,color:#78350f
-  classDef ship fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-  classDef ask fill:#f8fafc,stroke:#334155,color:#0f172a
-
-  class Q ask
-  class X1,X2,X3,N1,N2 plan
-  class S1,N3,X4 build
-  class S2 review
-  class S3,S4,N4,X5 ship
-```
-
-`$implement` includes review and commit. Use `$grilling` for a separate design discussion, optionally recording ADRs and glossary terms. Use `$handoff` across sessions.
+- Use `plan-it` in place of `requirements-analysis`, `to-spec` and `to-tickets`.
+- Use `make-it` to execute an approved `plan-it` workspace in place of `implement`.
+- Use SEK's `code-review` for reviews.
 
 ## Skills
 
-[Archived skills and diagrams](./achieve/README.md) are excluded from the plugin.
+[Archived skills and diagrams](./archive/README.md) are excluded from the plugin.
 
 **Engineering practice** (`engineering/`)
 
-- [requirements-analysis](./skills/engineering/requirements-analysis/) — Clarify a feature one decision at a time and preserve the discussion.
-- [to-spec](./skills/engineering/to-spec/) — Turn the current conversation into a spec and publish it to the issue tracker.
-- [to-tickets](./skills/engineering/to-tickets/) — Break a spec into tracer-bullet tickets with blocking edges.
-- [implement](./skills/engineering/implement/) — Build a spec or ticket in its configured worktree.
 - [to-commits](./skills/engineering/to-commits/) — Split uncommitted work into focused Conventional Commits.
 - [to-pr](./skills/engineering/to-pr/) — Open a pull request from committed changes.
 - [setup-engineering-workflow](./skills/engineering/setup-engineering-workflow/) — Configure workflows and AGENTS.md from the repo's real commands.
 - [grilling](./skills/engineering/grilling/) — Stress-test a plan one question at a time.
 - [tdd](./skills/engineering/tdd/) — Build changes test-first with red-green-refactor.
-- [code-review](./skills/engineering/code-review/) — Review a scoped change and report only verified, evidence-backed defects.
 - [gh-fix-ci](./skills/engineering/gh-fix-ci/) — Debug failing GitHub Actions checks.
 - [handoff](./skills/engineering/handoff/) — Write a versioned handoff so another session can resume.
 

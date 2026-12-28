@@ -16,7 +16,7 @@ npx skills add ZhangPeibin/peibin-skills
 
 ```bash
 npx skills add ZhangPeibin/peibin-skills --list
-npx skills add ZhangPeibin/peibin-skills --skill code-review --skill handoff -a opencode -y
+npx skills add ZhangPeibin/peibin-skills --skill tdd --skill handoff -a opencode -y
 npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 ```
 
@@ -25,64 +25,25 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 - **Claude Code**：通过 [`.claude-plugin/plugin.json`](./.claude-plugin/plugin.json) 把仓库作为插件加载。
 - **Clone**：`git clone git@github.com:ZhangPeibin/peibin-skills.git`，再把需要的 Skill 软链接到 `~/.agents/skills` 或 `~/.cursor/skills`。
 
-## 工作流
+## 迁移到 SEK
 
-按改动大小选最小的一条流程。
+本仓库保留可独立使用的技能。完整研发流程请参考 [SEK](https://github.com/ZhangPeibin/sek)。
 
-```mermaid
-flowchart TB
-  Q{"改动有多大？"}
-
-  subgraph S["小改动 · 1–3 个文件，半天内"]
-    direction LR
-    S1("$tdd") --> S2("$code-review") --> S3("$to-commits") --> S4("$to-pr")
-  end
-
-  subgraph N["普通功能 · 多文件"]
-    direction LR
-    N1("$to-spec") --> N2("$to-tickets") --> N3("$implement") --> N4("$to-pr")
-  end
-
-  subgraph X["模糊或跨模块"]
-    direction LR
-    X1("$requirements-analysis") --> X2("$to-spec") --> X3("$to-tickets") --> X4("$implement") --> X5("$to-pr")
-  end
-
-  Q -->|"1–3 个文件，半天内"| S1
-  Q -->|"多文件"| N1
-  Q -->|"模糊或跨模块"| X1
-
-  classDef plan fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-  classDef build fill:#dcfce7,stroke:#22c55e,color:#14532d
-  classDef review fill:#fef3c7,stroke:#f59e0b,color:#78350f
-  classDef ship fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-  classDef ask fill:#f8fafc,stroke:#334155,color:#0f172a
-
-  class Q ask
-  class X1,X2,X3,N1,N2 plan
-  class S1,N3,X4 build
-  class S2 review
-  class S3,S4,N4,X5 ship
-```
-
-`$implement` 已包含代码审查和提交。需要单独推敲方案时用 `$grilling`，可按需记录 ADR 和术语表。跨会话时用 `$handoff`。
+- 用 `plan-it` 代替 `requirements-analysis`、`to-spec` 和 `to-tickets`。
+- 用 `make-it` 执行已批准的 `plan-it` 计划，接替原来的 `implement`。
+- 代码审查请使用 SEK 的 `code-review`。
 
 ## Skills
 
-已归档的技能和旧流程图见 [achieve](./achieve/README.md)，插件不加载这些内容。
+已归档的技能和旧流程图见 [archive](./archive/README.md)，插件不加载这些内容。
 
 **工程实践**（`engineering/`）
 
-- [requirements-analysis](./skills/engineering/requirements-analysis/) — 逐项澄清需求，并持久保存讨论过程。
-- [to-spec](./skills/engineering/to-spec/) — 把当前对话整理成 spec 并发布到 issue tracker。
-- [to-tickets](./skills/engineering/to-tickets/) — 把 spec 拆成带阻塞边的 tracer-bullet tickets。
-- [implement](./skills/engineering/implement/) — 在配置好的 worktree 中实现 spec 或 ticket。
 - [to-commits](./skills/engineering/to-commits/) — 把未提交改动拆成聚焦的 Conventional Commits。
 - [to-pr](./skills/engineering/to-pr/) — 根据已提交改动创建 Pull Request。
 - [setup-engineering-workflow](./skills/engineering/setup-engineering-workflow/) — 根据仓库真实命令配置工作流和 AGENTS.md。
 - [grilling](./skills/engineering/grilling/) — 一次一个问题地压力测试方案。
 - [tdd](./skills/engineering/tdd/) — 用红绿重构循环做测试先行开发。
-- [code-review](./skills/engineering/code-review/) — 审查指定范围的改动，只报告经过验证、有证据的缺陷。
 - [gh-fix-ci](./skills/engineering/gh-fix-ci/) — 排查失败的 GitHub Actions 检查。
 - [handoff](./skills/engineering/handoff/) — 生成版本化交接物，让另一个会话接着做。
 
