@@ -40,12 +40,12 @@ flowchart TB
 
   subgraph N["Normal feature · multiple files"]
     direction LR
-    N1("$to-spec") --> N2("$to-tickets") --> N3("$implement") --> N4("$code-review") --> N5("$to-pr")
+    N1("$to-spec") --> N2("$to-tickets") --> N3("$implement") --> N4("$to-pr")
   end
 
   subgraph X["Ambiguous or cross-module"]
     direction LR
-    X1("$requirements-analysis") --> X2("$grilling") --> X3("$to-spec") --> X4("$to-tickets") --> X5("$implement") --> X6("$code-review") --> X7("$to-pr")
+    X1("$requirements-analysis") --> X2("$to-spec") --> X3("$to-tickets") --> X4("$implement") --> X5("$to-pr")
   end
 
   Q -->|"1–3 files, under a day"| S1
@@ -59,52 +59,31 @@ flowchart TB
   classDef ask fill:#f8fafc,stroke:#334155,color:#0f172a
 
   class Q ask
-  class X1,X2,X3,X4,N1,N2 plan
-  class S1,N3,X5 build
-  class S2,N4,X6 review
-  class S3,S4,N5,X7 ship
+  class X1,X2,X3,N1,N2 plan
+  class S1,N3,X4 build
+  class S2 review
+  class S3,S4,N4,X5 ship
 ```
 
-**Small change** (1-3 files, under a day)
-
-```text
-$tdd → $code-review → $to-commits → $to-pr
-```
-
-Skip spec and tickets.
-
-**Normal feature** (multiple files, needs splitting)
-
-```text
-$to-spec → $to-tickets → $implement → $code-review → $to-pr
-```
-
-**Ambiguous or cross-module requirement**
-
-```text
-$requirements-analysis → $grilling → $to-spec → $to-tickets → $implement → $code-review → $to-pr
-```
-
-Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a glossary. Use `$handoff` when the work spans sessions.
+`$implement` includes review and commit. Use `$grilling` for a separate design discussion, optionally recording ADRs and glossary terms. Use `$handoff` across sessions.
 
 ## Skills
+
+[Archived skills and diagrams](./achieve/README.md) are excluded from the plugin.
 
 **Engineering practice** (`engineering/`)
 
 - [requirements-analysis](./skills/engineering/requirements-analysis/) — Clarify a feature one decision at a time and preserve the discussion.
 - [to-spec](./skills/engineering/to-spec/) — Turn the current conversation into a spec and publish it to the issue tracker.
-- [in-your-own-words](./skills/engineering/in-your-own-words/) — Restate the goal and problem in plain words.
 - [to-tickets](./skills/engineering/to-tickets/) — Break a spec into tracer-bullet tickets with blocking edges.
 - [implement](./skills/engineering/implement/) — Build a spec or ticket in its configured worktree.
 - [to-commits](./skills/engineering/to-commits/) — Split uncommitted work into focused Conventional Commits.
 - [to-pr](./skills/engineering/to-pr/) — Open a pull request from committed changes.
 - [setup-engineering-workflow](./skills/engineering/setup-engineering-workflow/) — Configure workflows and AGENTS.md from the repo's real commands.
-- [grill-with-docs](./skills/engineering/grill-with-docs/) — Interview a design and write its ADRs and glossary as you go.
 - [grilling](./skills/engineering/grilling/) — Stress-test a plan one question at a time.
 - [tdd](./skills/engineering/tdd/) — Build changes test-first with red-green-refactor.
 - [code-review](./skills/engineering/code-review/) — Review a scoped change and report only verified, evidence-backed defects.
 - [gh-fix-ci](./skills/engineering/gh-fix-ci/) — Debug failing GitHub Actions checks.
-- [security-best-practices](./skills/engineering/security-best-practices/) — Language and framework security review.
 - [handoff](./skills/engineering/handoff/) — Write a versioned handoff so another session can resume.
 
 **Tools** (`tools/`)
@@ -113,18 +92,9 @@ Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a g
 - [call-chain](./skills/tools/call-chain/) — Trace a feature's call chain from entry to effect, with `file:line` at every hop.
 - [to-mermaid](./skills/tools/to-mermaid/) — Write Mermaid diagrams that render reliably in Markdown.
 - [excalidraw-diagram](./skills/tools/excalidraw-diagram/) — Draw architecture, workflow, and state diagrams as editable Excalidraw files.
-- [docx](./skills/tools/docx/) — Create, read, and edit Word documents.
-- [pdf](./skills/tools/pdf/) — Read, edit, merge, split, and fill PDFs.
-- [webapp-testing](./skills/tools/webapp-testing/) — Drive and test local web apps with Playwright.
-- [frontend-design](./skills/tools/frontend-design/) — Give UI a distinctive visual direction.
-- [skill-creator](./skills/tools/skill-creator/) — Create, edit, benchmark, and optimize skills.
-- [writing-great-skills](./skills/tools/writing-great-skills/) — Principles for writing predictable skills.
-- [unslop](./skills/tools/unslop/) — Remove AI tells and hype from writing.
 
 **Learning and explanation** (`learning/`)
 
-- [how](./skills/learning/how/) — Explain how a subsystem works and where code belongs.
-- [why](./skills/learning/why/) — Trace design rationale and tradeoffs from the record.
 - [teach](./skills/learning/teach/) — Explain a body of work plainly.
 
 **Mobile** (`mobile/`)
@@ -137,10 +107,9 @@ Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a g
 
 Skills adapted from other projects keep their upstream license and a `SOURCE.json` with the pinned revision and URL. See the `Source` section in each skill's `SKILL.md`.
 
-- [anthropics/skills](https://github.com/anthropics/skills) — `docx`, `pdf`, `skill-creator`, `webapp-testing`, `frontend-design` (Apache-2.0).
-- [openai/skills](https://github.com/openai/skills) — `gh-fix-ci`, `security-best-practices` (Apache-2.0).
-- [mattpocock/skills](https://github.com/mattpocock/skills) — `tdd`, `grilling`, `writing-great-skills` (MIT).
-- [cursor/plugins](https://github.com/cursor/plugins) — `how`, `why`, `teach`, `unslop` (MIT).
+- [openai/skills](https://github.com/openai/skills) — `gh-fix-ci` (Apache-2.0).
+- [mattpocock/skills](https://github.com/mattpocock/skills) — `tdd`, `grilling` (MIT).
+- [cursor/plugins](https://github.com/cursor/plugins) — `teach` (includes guidance from `how` and `why`) (MIT).
 
 ## Development
 

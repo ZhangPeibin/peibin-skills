@@ -6,6 +6,7 @@
   "license": "MIT",
   "localAdditions": [
     "Moved to the flat skills/ layout.",
-    "Kept the upstream license and source URL."
+    "Kept the upstream license and source URL.",
+    "Added optional ADR and glossary recording from grill-with-docs."
   ]
 }

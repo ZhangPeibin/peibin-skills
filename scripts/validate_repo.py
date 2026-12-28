@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate repository-level skill, plugin, documentation, and asset contracts."""
+"""Validate repository-level skill, plugin, documentation, and workflow contracts."""
 
 from __future__ import annotations
 
@@ -283,33 +283,18 @@ def main() -> int:
         if path.is_file():
             _validate_links(path, errors)
 
-    workflow_svg = ROOT / "docs" / "diagrams" / "skill-workflow.svg"
-    workflow_png = ROOT / "docs" / "diagrams" / "skill-workflow.png"
-    workflow_source = ROOT / "docs" / "diagrams" / "skill-workflow.excalidraw"
-    for path in (workflow_svg, workflow_png, workflow_source):
+    registered = {root.name for root in plugin_roots}
+    for readme in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+        if not readme.is_file():
+            continue
+        diagrams = re.findall(r"```mermaid\s+(.*?)```", readme.read_text(encoding="utf-8"), re.DOTALL)
+        commands = set(re.findall(r"\$([a-z0-9-]+)", "\n".join(diagrams)))
         errors.require(
-            path.is_file() and path.stat().st_size > 0,
-            f"{_relative(path)}: asset is missing or empty",
+            "to-tickets" in commands,
+            f"{readme.name}: workflow must include $to-tickets",
         )
-    if workflow_svg.is_file():
-        errors.require(
-            "tickets" in workflow_svg.read_text(encoding="utf-8"),
-            f"{_relative(workflow_svg)}: workflow must include tickets",
-        )
-    if workflow_source.is_file():
-        try:
-            source = json.loads(workflow_source.read_text(encoding="utf-8"))
-            element_ids = {
-                element.get("id")
-                for element in source.get("elements", [])
-                if isinstance(element, dict)
-            }
-            errors.require(
-                "tickets" in element_ids,
-                f"{_relative(workflow_source)}: workflow must include tickets",
-            )
-        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-            errors.add(f"{_relative(workflow_source)}: {exc}")
+        for name in sorted(commands - registered):
+            errors.add(f"{readme.name}: workflow references unregistered skill ${name}")
 
     errors.exit_if_any()
     print(

@@ -6,6 +6,7 @@
   "license": "MIT",
   "localAdditions": [
     "Moved to the flat skills/ layout.",
-    "Kept the upstream license and source URL."
+    "Kept the upstream license and source URL.",
+    "Integrated code walkthrough and decision research guidance from how and why at the same upstream revision. Removed external skill dependencies."
   ]
 }

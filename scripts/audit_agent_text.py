@@ -92,7 +92,7 @@ def collect() -> dict:
         if ".git" in path.parts:
             continue
         rel = _relative(path)
-        if "/tests/" in rel:
+        if rel.startswith("achieve/") or "/tests/" in rel:
             continue
         text = path.read_text(encoding="utf-8")
         is_skill = path.name == "SKILL.md"
