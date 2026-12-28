@@ -109,6 +109,7 @@ $requirements-analysis → $grilling → $to-spec → $to-tickets → $implement
 
 **工具**（`tools/`）
 
+- [doc-it](./skills/tools/doc-it/) — 把会话结论写进 Markdown 或 README。长文可在授权后交给低成本模型，只传精简摘要。试试 `$doc-it 把刚才的方案写进项目文档`。
 - [to-feature-doc](./skills/tools/to-feature-doc/) — 根据真实源码为现有功能写工程文档。
 - [call-chain](./skills/tools/call-chain/) — 从入口到效果追踪调用链，每跳标 `file:line`。
 - [to-mermaid](./skills/tools/to-mermaid/) — 生成能在 Markdown 中稳定渲染的 Mermaid 图。

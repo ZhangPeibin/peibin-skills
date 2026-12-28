@@ -109,6 +109,7 @@ Use `$grill-with-docs` instead of `$grilling` when the design needs ADRs and a g
 
 **Tools** (`tools/`)
 
+- [doc-it](./skills/tools/doc-it/) — Save a discussion as Markdown or update a README. For longer drafts, use a cheaper writer with a short brief when permitted.
 - [to-feature-doc](./skills/tools/to-feature-doc/) — Write an engineering guide for an existing feature from its source.
 - [call-chain](./skills/tools/call-chain/) — Trace a feature's call chain from entry to effect, with `file:line` at every hop.
 - [to-mermaid](./skills/tools/to-mermaid/) — Write Mermaid diagrams that render reliably in Markdown.
