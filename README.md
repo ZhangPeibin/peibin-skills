@@ -43,6 +43,7 @@ This pack provides standalone skills. See [SEK](https://github.com/ZhangPeibin/s
 - [to-pr](./skills/engineering/to-pr/) — Open a pull request from committed changes.
 - [setup-engineering-workflow](./skills/engineering/setup-engineering-workflow/) — Configure workflows and AGENTS.md from the repo's real commands.
 - [grilling](./skills/engineering/grilling/) — Stress-test a plan one question at a time.
+- [in-your-own-words](./skills/engineering/in-your-own-words/) — Restate your goal and the problem you want to solve.
 - [tdd](./skills/engineering/tdd/) — Build changes test-first with red-green-refactor.
 - [gh-fix-ci](./skills/engineering/gh-fix-ci/) — Debug failing GitHub Actions checks.
 - [handoff](./skills/engineering/handoff/) — Write a versioned handoff so another session can resume.
@@ -70,7 +71,7 @@ Skills adapted from other projects keep their upstream license and a `SOURCE.jso
 
 - [openai/skills](https://github.com/openai/skills) — `gh-fix-ci` (Apache-2.0).
 - [mattpocock/skills](https://github.com/mattpocock/skills) — `tdd`, `grilling` (MIT).
-- [cursor/plugins](https://github.com/cursor/plugins) — `teach` (includes guidance from `how` and `why`) (MIT).
+- [cursor/plugins](https://github.com/cursor/plugins) — `in-your-own-words`, `teach` (includes guidance from `how` and `why`) (MIT).
 
 ## Development
 

@@ -43,6 +43,7 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 - [to-pr](./skills/engineering/to-pr/) — 根据已提交改动创建 Pull Request。
 - [setup-engineering-workflow](./skills/engineering/setup-engineering-workflow/) — 根据仓库真实命令配置工作流和 AGENTS.md。
 - [grilling](./skills/engineering/grilling/) — 一次一个问题地压力测试方案。
+- [in-your-own-words](./skills/engineering/in-your-own-words/) — 用自己的话复述用户的目标和要解决的问题。
 - [tdd](./skills/engineering/tdd/) — 用红绿重构循环做测试先行开发。
 - [gh-fix-ci](./skills/engineering/gh-fix-ci/) — 排查失败的 GitHub Actions 检查。
 - [handoff](./skills/engineering/handoff/) — 生成版本化交接物，让另一个会话接着做。
@@ -70,7 +71,7 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 
 - [openai/skills](https://github.com/openai/skills) — `gh-fix-ci`（Apache-2.0）。
 - [mattpocock/skills](https://github.com/mattpocock/skills) — `tdd`、`grilling`（MIT）。
-- [cursor/plugins](https://github.com/cursor/plugins) — `teach`（整合了 `how` 和 `why` 的指引）（MIT）。
+- [cursor/plugins](https://github.com/cursor/plugins) — `in-your-own-words`、`teach`（整合了 `how` 和 `why` 的指引）（MIT）。
 
 ## 开发与验证
 
