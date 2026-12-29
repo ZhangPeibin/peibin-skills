@@ -52,6 +52,7 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 
 - [to-feature-doc](./skills/tools/to-feature-doc/) — 根据真实源码为现有功能写工程文档。
 - [call-chain](./skills/tools/call-chain/) — 从入口到效果追踪调用链，每跳标 `file:line`。
+- [diagram](./skills/tools/diagram/) — 按场景生成终端字符图、Markdown 中的 Mermaid 图或可编辑的 Excalidraw 流程图。
 - [to-mermaid](./skills/tools/to-mermaid/) — 生成能在 Markdown 中稳定渲染的 Mermaid 图。
 - [excalidraw-diagram](./skills/tools/excalidraw-diagram/) — 把架构、流程、状态机画成可编辑的 Excalidraw 文件。
 

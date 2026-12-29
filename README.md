@@ -52,6 +52,7 @@ This pack provides standalone skills. See [SEK](https://github.com/ZhangPeibin/s
 
 - [to-feature-doc](./skills/tools/to-feature-doc/) — Write an engineering guide for an existing feature from its source.
 - [call-chain](./skills/tools/call-chain/) — Trace a feature's call chain from entry to effect, with `file:line` at every hop.
+- [diagram](./skills/tools/diagram/) — Draw terminal diagrams, Mermaid for Markdown, or editable Excalidraw workflows.
 - [to-mermaid](./skills/tools/to-mermaid/) — Write Mermaid diagrams that render reliably in Markdown.
 - [excalidraw-diagram](./skills/tools/excalidraw-diagram/) — Draw architecture, workflow, and state diagrams as editable Excalidraw files.
 
