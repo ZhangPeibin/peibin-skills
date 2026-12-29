@@ -77,6 +77,7 @@ Skills adapted from other projects keep their upstream license and a `SOURCE.jso
 
 ```bash
 make check   # repository contracts and skill tests
+make benchmark  # Offline benchmark calibration (benchmarks/README.md)
 make audit   # context-window cost and duplicated agent text
 make lint    # Ruff on scripts
 ```

@@ -77,6 +77,7 @@ npx skills add ZhangPeibin/peibin-skills --all -a codex -a opencode -y
 
 ```bash
 make check   # 仓库契约与 Skill 测试
+make benchmark  # 离线校验评分器，详见 benchmarks/README.md
 make audit   # 上下文窗口成本与重复文本
 make lint    # 对脚本运行 Ruff
 ```

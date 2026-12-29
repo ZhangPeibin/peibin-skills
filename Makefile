@@ -1,4 +1,4 @@
-.PHONY: check audit lint
+.PHONY: check audit lint benchmark
 
 UV ?= uv
 UV_RUN := $(UV) run --isolated --no-project --no-config --no-env-file
@@ -10,4 +10,7 @@ audit:
 	python3 -I scripts/audit_agent_text.py --strict
 
 lint:
-	$(UV_RUN) --with ruff -- ruff check scripts
+	$(UV_RUN) --with ruff -- ruff check scripts benchmarks
+
+benchmark:
+	python3 benchmarks/run.py --ref HEAD
